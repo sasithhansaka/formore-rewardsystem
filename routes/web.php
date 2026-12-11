@@ -9,7 +9,15 @@ use App\Http\Controllers\Staff\ScannerController;
 use App\Http\Controllers\Wallet\AppleWebServiceController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('landing');
+Route::view('/', 'public.marketing')
+    ->withoutMiddleware([
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
+    ])
+    ->name('landing');
+// Standalone public card creator. It reuses the same DB-backed onboarding flow as before.
+Route::view('/tool', 'public.tool')->name('tool');
 Route::get('/home', fn () => redirect(auth()->user()->homeUrl()))->middleware('auth')->name('home');
 // Selector de idioma: cookie de un año y, con sesión, preferencia del usuario (también para sus correos).
 // El código se valida dentro (no con whereIn): los idiomas agregados en Superadmin › Idiomas viven en la base de datos.
@@ -39,8 +47,8 @@ Route::get('storage/{path}', function (string $path) {
 /*
 | Sitio público: agencias, documentación (guías paso a paso), tutoriales, API, páginas legales y creador de tarjetas.
 */
-Route::view('/agencias', 'agency.index')->name('agency');
-Route::get('/docs/api', Public\ApiDocsController::class)->name('docs.api');
+Route::get('/agencias', fn () => redirect()->route('landing', [], 301))->name('agency');
+Route::get('/docs/api', fn () => redirect()->route('landing', [], 301))->name('docs.api');
 // Skill para asistentes de IA (Claude Code, Codex, claude.ai…): se arma al descargarla con la URL y las herramientas vigentes.
 // ZIP para subir o descomprimir, e índice well-known para `npx skills add https://<dominio>`. Sin sesión ni cookies.
 Route::withoutMiddleware('web')->middleware('throttle:60,1,skills')->controller(Public\McpSkillController::class)->group(function () {
@@ -48,14 +56,10 @@ Route::withoutMiddleware('web')->middleware('throttle:60,1,skills')->controller(
     Route::get('/.well-known/skills/index.json', 'index')->name('skills.index');
     Route::get('/.well-known/skills/{skill}/{path}', 'file')->where('path', '.+')->name('skills.file');
 });
-Route::view('/documentacion', 'guides.index')->name('guides');
-Route::get('/documentacion/{slug}', function (string $slug) {
-    abort_unless(isset(\App\Support\Guides::all()[$slug]), 404);
-
-    return view('guides.show', ['slug' => $slug]);
-})->name('guides.show');
-Route::view('/tutoriales', 'guides.tutorials')->name('tutorials');
-Route::view('/changelog', 'public.changelog')->name('changelog');
+Route::get('/documentacion', fn () => redirect()->route('landing', [], 301))->name('guides');
+Route::get('/documentacion/{slug}', fn (string $slug) => redirect()->route('landing', [], 301))->name('guides.show');
+Route::get('/tutoriales', fn () => redirect()->route('landing', [], 301))->name('tutorials');
+Route::get('/changelog', fn () => redirect()->route('landing', [], 301))->name('changelog');
 // App móvil del equipo → panel web con la misma sesión (enlace de un solo uso). Ver Api\StaffAppController::webLink.
 Route::get('/app-login/{token}', \App\Http\Controllers\Auth\AppLoginController::class)->middleware('throttle:20,1')->where('token', '[A-Za-z0-9]{48}')->name('app-login');
 // Direcciones anteriores de las guías (enlazadas desde fuera): redirección permanente.
