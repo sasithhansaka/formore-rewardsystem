@@ -1,0 +1,554 @@
+/* Estilos de landing (sin @apply de utilidades propias; usar @utility si se reutilizan). */
+
+/* ==========================================================================
+   landing-top: botón "volver arriba", teléfono y pases de ejemplo, hero 3D,
+   marquee de rubros e historia. La escena del hero se anima en escritorio y
+   móvil sin "reducir movimiento" (misma media query que
+   resources/js/landing/hero.js) y con .mk-hero[data-ready], que pone el JS:
+   sin JS queda la composición estática. Variables que pone el JS, en orden de
+   recorrido: --o (sale el titular), --k (la cámara se acerca al pedestal),
+   --a (el teléfono despega y sube al centro), --c (se enciende la pantalla),
+   --w (entra el pase al Wallet), --b (leyenda final) y --fs (escala final).
+   --x de cada pase viene sin unidad y se mide en vw hasta 1536px, para que en
+   pantallas anchas los pases no alcancen el titular.
+   ========================================================================== */
+
+.mk-to-top {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    background: #fff;
+    color: #0f172a;
+    box-shadow: 0 10px 28px -10px rgb(15 23 42 / 0.45), 0 0 0 1px rgb(15 23 42 / 0.06);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.5rem);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+}
+.mk-to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+@media (min-width: 640px) { .mk-to-top { right: 1.5rem; bottom: 1.5rem; } }
+
+/* --- Teléfono con un pase de sellos en el Wallet --- */
+.mk-phone {
+    position: relative;
+    flex: none;
+    width: 280px;
+    height: 580px;
+    padding: 10px;
+    border-radius: 3rem;
+    background: #0b0b10;
+    box-shadow: inset 0 0 0 2px #2c2c35, 0 50px 80px -40px rgb(15 23 42 / 0.6);
+}
+.mk-phone__screen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    overflow: hidden;
+    padding: 0.6rem 0.75rem 0;
+    border-radius: 2.4rem;
+    background: #f2f2f7;
+    color: #0f172a;
+    font-size: 11px;
+}
+.mk-phone__status { display: flex; align-items: center; justify-content: space-between; padding: 0 0.7rem; font-size: 12px; font-weight: 600; }
+.mk-phone__status span:last-child { font-size: 6px; letter-spacing: 1px; }
+.mk-phone__island { width: 80px; height: 24px; border-radius: 9999px; background: #0b0b10; }
+.mk-phone__bar { display: flex; justify-content: space-between; padding: 0.15rem 0.2rem; color: #2563eb; font-size: 13px; font-weight: 500; }
+
+.mk-wpass { overflow: hidden; border-radius: 14px; background: #2b1a12; color: #fdf3e4; box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.5); }
+.mk-wpass__head { display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 0.8rem; }
+.mk-wpass__logo { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 9999px; background: #fdf3e4; font-size: 14px; }
+.mk-wpass__name { font: italic 600 18px/1 Georgia, 'Times New Roman', serif; }
+.mk-wpass__stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 12px 14px; background: #f3e6d3; }
+.mk-wpass__stamps > span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 9999px; background: #fffaf2; box-shadow: inset 0 0 0 1.5px #dcc29b; }
+.mk-wpass__stamps > span.is-on { background: #fff; box-shadow: inset 0 0 0 1.5px #b45309; }
+.mk-wpass__stamps > span:not(.is-on) svg,
+.mk-pass__stamps > span:not(.is-on) svg { opacity: 0.22; }
+.mk-wpass__fields { display: flex; justify-content: space-between; padding: 0.7rem 0.8rem 0.4rem; font-size: 15px; font-weight: 500; }
+.mk-wpass__fields span:last-child,
+.mk-pass__fields span:last-child { text-align: right; }
+.mk-wpass small,
+.mk-pass small { display: block; font-size: 7px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; }
+.mk-wpass__qr { width: 104px; margin: 0.4rem auto 1rem; }
+.mk-qr { aspect-ratio: 1; padding: 6px; border-radius: 8px; background: #fff; }
+.mk-qr svg { display: block; width: 100%; height: 100%; }
+
+/* --- Pases pequeños de ejemplo (uno por tipo de tarjeta) --- */
+.mk-pass {
+    display: flex;
+    flex-direction: column;
+    width: 150px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 10px;
+    box-shadow: 0 20px 40px -20px rgb(15 23 42 / 0.5), 0 0 0 1px rgb(15 23 42 / 0.07);
+}
+.mk-pass__head { display: flex; align-items: center; gap: 6px; padding: 8px; }
+.mk-pass__logo { display: grid; flex: none; place-items: center; width: 20px; height: 20px; border-radius: 9999px; background: color-mix(in srgb, var(--fg) 18%, transparent); font-size: 11px; }
+.mk-pass__name { flex: 1; min-width: 0; overflow: hidden; font-weight: 700; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
+.mk-pass__kv { font-size: 11px; font-weight: 600; text-align: right; }
+.mk-pass__strip {
+    display: grid;
+    place-items: center;
+    height: 64px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--fg) 24%, var(--bg)), color-mix(in srgb, var(--fg) 6%, var(--bg)));
+}
+.mk-pass__art { font-size: 34px; line-height: 1; }
+.mk-pass__stamps { display: grid; grid-template-columns: repeat(5, 18px); gap: 4px; }
+.mk-pass__stamps > span { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 9999px; background: #fffaf2; }
+.mk-pass__fields { display: flex; justify-content: space-between; gap: 6px; padding: 8px; font-size: 11px; font-weight: 600; }
+.mk-pass__qr { width: 64px; margin: 2px auto 12px; padding: 4px; border-radius: 6px; }
+
+/* --- Hero: composición estática (móvil, tableta y movimiento reducido) --- */
+.mk-hero__pin {
+    display: grid;
+    grid-template-areas: 'copy' 'phone' 'caption' 'gallery';
+    gap: 2.5rem;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 7.5rem 1rem 4rem;
+}
+.mk-hero__copy { grid-area: copy; }
+.mk-hero__phone { grid-area: phone; justify-self: center; }
+.mk-hero__caption { grid-area: caption; justify-self: center; max-width: 22rem; text-align: center; }
+.mk-hero__caption ul { justify-content: center; }
+.mk-hero__gallery { grid-area: gallery; display: grid; grid-template-columns: repeat(2, 150px); justify-content: center; gap: 1rem; }
+.mk-hero__gallery .mk-pass:nth-child(n + 5) { display: none; }
+.mk-hero__pedestal { display: none; }
+.mk-hero__world { display: contents; }
+
+@media (min-width: 680px) {
+    .mk-hero__gallery { grid-template-columns: repeat(4, 150px); }
+    .mk-hero__gallery .mk-pass:nth-child(n + 5) { display: flex; }
+}
+@media (min-width: 768px) {
+    .mk-hero__pin {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        grid-template-areas: 'copy phone' 'caption phone' 'gallery gallery';
+        align-items: center;
+        column-gap: 3rem;
+        padding-inline: 2rem;
+    }
+    .mk-hero__caption { justify-self: start; text-align: left; }
+    .mk-hero__caption ul { justify-content: flex-start; }
+}
+
+/* --- Hero: escena 3D guiada por el scroll (escritorio y móvil) ---
+   Recorrido: sale el titular (--o), la cámara se acerca al pedestal (--k: el «mundo» de pases y pedestal y la sala
+   crecen alrededor del punto donde descansa el teléfono), el teléfono despega y sube al centro (--a), se enciende la
+   pantalla (--c), entra el pase al Wallet (--w) y aparece la leyenda (--b).
+   Geometría por tamaño de pantalla: --hx/--hy (punto del pedestal donde descansa el teléfono, en la caja de la escena),
+   --px/--py (ese punto respecto al centro), --ls (escala del teléfono acostado) y --fy (ajuste vertical final). */
+@media (prefers-reduced-motion: no-preference) {
+    .mk-hero[data-ready] { height: 320vh; }
+    .mk-hero[data-ready] .mk-hero__pin {
+        --hx: 57%;
+        --hy: calc(100% - 12vh - 132px);
+        --px: 7vw;
+        --py: calc(38vh - 125px);
+        --ls: 0.36;
+        --fy: 2.5vh;
+        position: sticky;
+        top: 0;
+        display: block;
+        height: 100vh;
+        height: 100svh;
+        max-width: none;
+        padding: 0;
+        overflow: hidden;
+        perspective: 1000px;
+        perspective-origin: 50% 40%;
+        isolation: isolate;
+    }
+    /* La sala: también se acerca con la cámara. */
+    .mk-hero[data-ready] .mk-hero__pin::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+            radial-gradient(55% 40% at 52% 26%, #fff 0%, rgb(255 255 255 / 0) 70%),
+            linear-gradient(180deg, #e3e7ed 0%, #f3f5f8 57%, #e6eaef 57.2%, #f6f7f9 100%);
+        transform-origin: var(--hx) var(--hy);
+        transform: scale(calc(1 + var(--k, 0) * 0.45));
+    }
+
+    .mk-hero[data-ready] .mk-hero__copy {
+        position: absolute;
+        top: 50%;
+        left: max(2rem, calc(50% - 38rem));
+        z-index: 3;
+        width: min(27rem, 30vw);
+        opacity: calc(1 - var(--o, 0));
+        transform: translate(calc(var(--o, 0) * -6rem), -50%);
+    }
+    .mk-hero[data-ready] .mk-hero__copy h1 { font-size: clamp(2.25rem, 3.5vw, 3.6rem); }
+    .mk-hero[data-ready].is-copy-out .mk-hero__copy { visibility: hidden; }
+
+    .mk-hero[data-ready] .mk-hero__world {
+        position: absolute;
+        inset: 0;
+        display: block;
+        transform-style: preserve-3d;
+        transform-origin: var(--hx) var(--hy);
+        transform: scale(calc(1 + var(--k, 0) * 0.9));
+    }
+    .mk-hero[data-ready] .mk-hero__gallery { position: absolute; top: 46%; left: 57%; display: block; width: 0; height: 0; transform-style: preserve-3d; }
+    .mk-hero[data-ready] .mk-hero__gallery .mk-pass,
+    .mk-hero[data-ready] .mk-hero__gallery .mk-pass:nth-child(n + 5) {
+        position: absolute;
+        top: -118px;
+        left: -75px;
+        display: flex;
+        opacity: calc(1 - var(--k, 0) * 1.35);
+        transform:
+            translate3d(calc(var(--x) * min(1vw, 15.36px) * (1 + var(--k, 0) * 1.2)), calc(var(--y) - var(--k, 0) * 4vh), calc(var(--z) + var(--k, 0) * 220px))
+            rotateY(var(--ry));
+    }
+
+    .mk-hero[data-ready] .mk-hero__pedestal {
+        position: absolute;
+        bottom: 12vh;
+        left: 57%;
+        display: block;
+        width: 260px;
+        height: 110px;
+        margin-left: -130px;
+        border-radius: 0 0 130px 130px / 0 0 30px 30px;
+        background: linear-gradient(90deg, #d3d9e1, #fbfcfd 42%, #eef1f4 68%, #ccd3dc);
+        box-shadow: 0 50px 50px -36px rgb(15 23 42 / 0.4);
+        opacity: calc(1 - var(--a, 0) * 1.6);
+        transform: translateY(calc(var(--a, 0) * 14vh));
+    }
+    .mk-hero[data-ready] .mk-hero__pedestal::before {
+        content: '';
+        position: absolute;
+        top: -30px;
+        right: 0;
+        left: 0;
+        height: 60px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at 50% 40%, #fff, #eceff3 70%, #dde2e8);
+    }
+
+    /* El teléfono parte acostado sobre el pedestal (crece con la cámara) y termina de pie en el centro. */
+    .mk-hero[data-ready] .mk-hero__phone {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 2;
+        margin: -290px 0 0 -140px;
+        transform:
+            translate3d(calc((1 - var(--a, 0)) * var(--px)), calc((1 - var(--a, 0)) * var(--py) + var(--a, 0) * var(--fy)), 0)
+            rotateX(calc((1 - var(--a, 0)) * 74deg))
+            rotateZ(calc((1 - var(--a, 0)) * -24deg))
+            scale(calc(var(--ls) * (1 + var(--k, 0) * 0.9) * (1 - var(--a, 0)) + var(--fs, 1) * var(--a, 0)));
+    }
+    .mk-hero[data-ready] .mk-hero__phone .mk-phone__screen::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(140deg, #1c1c25, #060608 55%, #191921);
+        opacity: calc(1 - var(--c, 0));
+        pointer-events: none;
+    }
+    /* El pase entra al Wallet después de encenderse la pantalla. */
+    .mk-hero[data-ready] .mk-hero__phone .mk-phone__bar,
+    .mk-hero[data-ready] .mk-hero__phone .mk-wpass {
+        opacity: var(--w, 0);
+        transform: translateY(calc((1 - var(--w, 0)) * 56px));
+    }
+
+    .mk-hero[data-ready] .mk-hero__caption {
+        position: absolute;
+        bottom: 10vh;
+        left: max(2rem, calc(50% - 38rem));
+        z-index: 3;
+        width: min(22rem, 28vw);
+        max-width: none;
+        padding: 1.25rem 1.5rem;
+        border-radius: 1.5rem;
+        background: rgb(255 255 255 / 0.78);
+        box-shadow: 0 20px 50px -24px rgb(15 23 42 / 0.35);
+        text-align: left;
+        backdrop-filter: blur(14px);
+        opacity: var(--b, 0);
+        transform: translateY(calc((1 - var(--b, 0)) * 1.5rem));
+    }
+    .mk-hero[data-ready]:not(.is-caption-in) .mk-hero__caption { visibility: hidden; }
+}
+
+/* Mismo recorrido en teléfonos y tabletas: titular arriba, pases y pedestal centrados abajo, leyenda al pie. */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .mk-hero[data-ready] .mk-hero__pin {
+        --hx: 50%;
+        --hy: calc(100% - 3vh - 102px);
+        --px: 0px;
+        --py: calc(47vh - 112px);
+        --ls: 0.3;
+        --fy: -6vh;
+    }
+    .mk-hero[data-ready] .mk-hero__copy {
+        top: 5.5rem;
+        right: 1rem;
+        left: 1rem;
+        width: auto;
+        transform: translateX(calc(var(--o, 0) * -4rem));
+    }
+    .mk-hero[data-ready] .mk-hero__copy h1 { font-size: clamp(2rem, 8.5vw, 2.75rem); }
+    .mk-hero[data-ready] .mk-hero__copy a { margin-top: 1.25rem; padding: 0.8rem 1.5rem; font-size: 1rem; }
+    .mk-hero[data-ready] .mk-hero__copy p { margin-top: 0.9rem; font-size: 0.9rem; }
+    .mk-hero[data-ready] .mk-hero__copy ul { margin-top: 0.75rem; }
+
+    .mk-hero[data-ready] .mk-hero__gallery { top: calc(100% - 3vh - 132px); left: 50%; scale: 0.5; }
+    /* Dos pases de cada lado (1, 2, 7 y 8): abanico simétrico alrededor del pedestal. */
+    .mk-hero[data-ready] .mk-hero__gallery .mk-pass:nth-child(n + 3):nth-child(-n + 6) { display: none; }
+
+    .mk-hero[data-ready] .mk-hero__pedestal {
+        bottom: 3vh;
+        left: 50%;
+        width: 180px;
+        height: 80px;
+        margin-left: -90px;
+        border-radius: 0 0 90px 90px / 0 0 22px 22px;
+    }
+    .mk-hero[data-ready] .mk-hero__pedestal::before { top: -22px; height: 44px; }
+
+    .mk-hero[data-ready] .mk-hero__caption {
+        right: 1rem;
+        bottom: 1.25rem;
+        left: 1rem;
+        width: auto;
+        padding: 1rem 1.25rem;
+    }
+    .mk-hero[data-ready] .mk-hero__caption p { font-size: 1.15rem; }
+}
+/* Pantallas bajas: el párrafo del titular no cabe junto a los pases; queda para lectores de pantalla. */
+@media (max-width: 1023px) and (max-height: 640px) and (prefers-reduced-motion: no-preference) {
+    .mk-hero[data-ready] .mk-hero__copy p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* --- Marquee de rubros --- */
+.mk-marquee {
+    display: flex;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.mk-marquee__track {
+    display: flex;
+    flex: none;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0 0.75rem 0 0;
+    list-style: none;
+    animation: mk-marquee 70s linear infinite;
+}
+.mk-marquee--reverse .mk-marquee__track { animation-direction: reverse; }
+.mk-marquee:hover .mk-marquee__track,
+.mk-brands:has(.mk-brands__pause:checked) .mk-marquee__track { animation-play-state: paused; }
+@keyframes mk-marquee { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+    .mk-marquee { justify-content: center; padding-inline: 1rem; -webkit-mask-image: none; mask-image: none; }
+    .mk-marquee__track { flex: 0 1 auto; flex-wrap: wrap; justify-content: center; padding: 0; animation: none; }
+    .mk-marquee__track[aria-hidden] { display: none; }
+}
+
+/* --- Historia (pinned) --- */
+.mk-story__pin {
+    display: grid;
+    gap: 2.5rem;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 4rem 1rem;
+}
+.mk-story__steps { display: grid; gap: 2rem; margin: 0; padding: 0; list-style: none; }
+.mk-story__visual { width: 100%; max-width: 26rem; margin-inline: auto; }
+@media (min-width: 768px) {
+    .mk-story__pin { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: 4rem; padding-inline: 2rem; }
+}
+
+.mk-story__scene {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 2rem;
+    background:
+        radial-gradient(70% 35% at 30% 8%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 70%),
+        linear-gradient(180deg, #d9dfe6 0%, #eef1f4 50%, #f9fafb 50.4%, #e8ecf0 100%);
+    box-shadow: inset 0 0 0 1px rgb(15 23 42 / 0.05), 0 30px 60px -40px rgb(15 23 42 / 0.45);
+}
+.mk-story__table {
+    position: absolute;
+    inset: 50% -10% -6%;
+    background: linear-gradient(180deg, #fdfdfe, #e9edf1);
+    box-shadow: 0 -1px 0 #cfd6de;
+}
+.mk-story__paper {
+    position: absolute;
+    top: 60%;
+    left: 14%;
+    display: flex;
+    flex-direction: column;
+    gap: 9%;
+    width: 44%;
+    height: 24%;
+    padding: 5% 6%;
+    border-radius: 6px;
+    background: linear-gradient(160deg, #fffaf0, #f1e4c9);
+    box-shadow: 0 14px 18px -12px rgb(60 40 10 / 0.55);
+    transform: perspective(500px) rotateX(48deg) rotateZ(-16deg);
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s, border-radius 0.9s, filter 0.6s;
+}
+.mk-story__paper-title { color: #92400e; font: 600 9px/1 Georgia, serif; letter-spacing: 0.08em; text-transform: uppercase; transition: opacity 0.5s; }
+.mk-story__paper-dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7%; transition: opacity 0.5s; }
+.mk-story__paper-dots i { aspect-ratio: 1; border: 1.5px dashed #c6a878; border-radius: 9999px; }
+.mk-story__paper-dots i.is-on { border: 1.5px solid #b91c1c; background: radial-gradient(circle, #b91c1c 0 40%, transparent 44%); }
+.mk-story__cup {
+    position: absolute;
+    top: 47%;
+    right: 17%;
+    width: 18%;
+    height: 21%;
+    border-radius: 3px 3px 30% 30% / 3px 3px 12% 12%;
+    background: linear-gradient(90deg, #d4dae2, #fff 38%, #eef1f4 70%, #c7ced8);
+    box-shadow: 10px 16px 18px -12px rgb(15 23 42 / 0.4);
+}
+.mk-story__cup::before {
+    content: '';
+    position: absolute;
+    top: -8%;
+    right: 0;
+    left: 0;
+    height: 16%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 60%, #6b4226 0 52%, #f8fafc 56%);
+}
+.mk-story__note {
+    position: absolute;
+    top: 38%;
+    left: 10%;
+    padding: 0.4rem 0.75rem;
+    border-radius: 9999px;
+    background: #fff;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 10px 24px -12px rgb(15 23 42 / 0.45);
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+    transition: opacity 0.5s, transform 0.5s;
+}
+.mk-story__note--promo { top: 28%; right: 8%; left: auto; color: #94a3b8; text-decoration: line-through; }
+.mk-story__phone {
+    position: absolute;
+    top: 12%;
+    right: 8%;
+    left: 8%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s, transform 0.6s;
+}
+.mk-story__push {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 16px;
+    background: rgb(255 255 255 / 0.9);
+    color: #334155;
+    font-size: 12px;
+    line-height: 1.35;
+    box-shadow: 0 14px 30px -16px rgb(15 23 42 / 0.5);
+    backdrop-filter: blur(10px);
+    transition: opacity 0.5s 0.25s, transform 0.5s 0.25s;
+}
+.mk-story__push b { display: block; color: #0f172a; font-size: 11px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .mk-story[data-ready] { height: 460vh; }
+    .mk-story[data-ready] .mk-story__pin { position: sticky; top: 0; height: 100vh; height: 100svh; align-content: center; padding-block: 5.5rem 2rem; gap: 2rem; }
+    .mk-story[data-ready] .mk-story__scene { width: auto; max-width: 100%; height: min(40svh, 32rem); margin-inline: auto; }
+    .mk-story[data-ready] .mk-story__step { grid-area: 1 / 1; opacity: 0; transform: translateY(1.25rem); transition: opacity 0.6s, transform 0.6s; }
+    .mk-story[data-ready] .mk-story__step.is-active { opacity: 1; transform: none; }
+
+    /* Paso 2: la tarjeta se desgasta y nadie recuerda el nombre. */
+    .mk-story[data-step='1'] .mk-story__paper { filter: saturate(0.5) brightness(1.03); opacity: 0.85; transform: perspective(500px) rotateX(48deg) rotateZ(-30deg) translateX(-6%); }
+    .mk-story[data-step='1'] .mk-story__note--who { opacity: 1; transform: none; }
+    /* Paso 3: se arruga; la promoción no llega. */
+    .mk-story[data-step='2'] .mk-story__paper { border-radius: 30%; filter: saturate(0.35) blur(0.4px); transform: perspective(500px) rotateX(25deg) rotateZ(38deg) scale(0.6); }
+    .mk-story[data-step='2'] .mk-story__note--promo { opacity: 1; transform: none; }
+    /* Paso 4: bola de papel. */
+    .mk-story[data-step='3'] .mk-story__paper {
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #fffaf0, #e6d3ae 60%, #c9b184);
+        transform: translateY(-110%) rotate(160deg) scale(0.42, 0.62);
+    }
+    /* Paso 5: la tarjeta desaparece y llegan los avisos al celular. */
+    .mk-story[data-step='4'] .mk-story__paper { opacity: 0; transform: translateY(-140%) scale(0.2); }
+    .mk-story[data-step='4'] .mk-story__phone { opacity: 1; transform: none; }
+    .mk-story[data-step='2'] .mk-story__paper-title,
+    .mk-story[data-step='2'] .mk-story__paper-dots,
+    .mk-story[data-step='3'] .mk-story__paper-title,
+    .mk-story[data-step='3'] .mk-story__paper-dots,
+    .mk-story[data-step='4'] .mk-story__paper-title,
+    .mk-story[data-step='4'] .mk-story__paper-dots { opacity: 0; }
+    .mk-story__push:last-child { opacity: 0; transform: translateY(8px); }
+    .mk-story[data-step='4'] .mk-story__push:last-child { opacity: 1; transform: none; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .mk-story[data-ready] .mk-story__scene { height: min(72svh, 32rem); }
+}
+
+/* ── Cómo funciona: demostración por pantallas (data-scene lo avanza resources/js/landing/steps.js) ── */
+.lb-scene, .lb-fx { opacity: 0; visibility: hidden; transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s; }
+.lb-scene { position: absolute; inset: 0; transform: translateX(14px); }
+.lb-fx { transform: scale(.85); }
+.lb-fx.lb-drop { transform: translateY(-14px); }
+.lb-fx.lb-rise { transform: translateY(28px); }
+.lb-fx.lb-stamp { transform: scale(.3); }
+/* Visible en su pantalla. --lb-delay: el efecto llega un instante después del toque. */
+:is([data-scene='1'] .lb-in-1, [data-scene='2'] .lb-in-2, [data-scene='3'] .lb-in-3, [data-scene='4'] .lb-in-4, [data-scene='5'] .lb-in-5) {
+    opacity: 1; visibility: visible; transform: none; transition-delay: var(--lb-delay, 0s); z-index: 1; /* la que entra queda encima */
+}
+.lb-fx { --lb-delay: .35s; }
+
+/* Paso 1: color de la tarjeta según la pantalla */
+[data-demo='crear'] .lb-card { background-color: #64748b; transition: background-color .5s ease .35s; }
+[data-demo='crear']:is([data-scene='2'], [data-scene='3'], [data-scene='4']) .lb-card { background-color: #1e3a8a; }
+[data-demo='crear'][data-scene='5'] .lb-card { background-color: #7c2d12; }
+
+/* Toque: aparece (display) al entrar a su pantalla, así la animación vuelve a empezar en cada vuelta. */
+.lb-tap {
+    position: absolute; left: 50%; top: 50%; z-index: 5; display: none; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+    border-radius: 9999px; background: rgb(255 255 255 / .6); box-shadow: 0 0 0 2px rgb(15 23 42 / .35), 0 4px 12px rgb(15 23 42 / .25);
+    pointer-events: none; opacity: 0;
+}
+:is([data-scene='1'] .lb-tap.lb-in-1, [data-scene='2'] .lb-tap.lb-in-2, [data-scene='3'] .lb-tap.lb-in-3, [data-scene='4'] .lb-tap.lb-in-4, [data-scene='5'] .lb-tap.lb-in-5) {
+    display: block; animation: lb-tap 1s ease-out var(--lb-tap-at, .1s) both;
+}
+@keyframes lb-tap { 0% { opacity: 0; transform: scale(1.7) } 35% { opacity: 1; transform: scale(1) } 55% { transform: scale(.8) } 100% { opacity: 0; transform: scale(1.3) } }
+
+.lb-scanline { animation: lb-scanline 2.6s ease-in-out infinite; }
+.lb-frame { animation: lb-frame 2.6s ease-in-out infinite; }
+@keyframes lb-scanline { 0%, 100% { top: 6% } 50% { top: 92% } }
+@keyframes lb-frame { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.05) } }
+.lb-caret { display: inline-block; width: 1px; height: 10px; margin-left: 1px; vertical-align: -1px; background: #0f172a; animation: lb-caret 1s steps(1) infinite; }
+@keyframes lb-caret { 50% { opacity: 0 } }
+
+@media (prefers-reduced-motion: reduce) {
+    .lb-scene, .lb-fx, [data-demo] .lb-card { transition: none; }
+    .lb-tap, .lb-caret { display: none !important; }
+    .lb-scanline, .lb-frame { animation: none; }
+}

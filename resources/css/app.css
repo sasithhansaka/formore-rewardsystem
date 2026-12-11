@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+@import './landing.css';
+@import './creator.css';
+@import './agency.css';
+@import './docs.css';
+@import './auth.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+/* La app Flutter vive en el repo pero no aporta clases de Tailwind. */
+@source not "../../Apps_Flutter";
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --color-brand-50: #eef2ff;
+    --color-brand-100: #e0e7ff;
+    --color-brand-500: #6366f1;
+    --color-brand-600: #4f46e5;
+    --color-brand-700: #4338ca;
+    --color-ink: #0f172a;
+}
+
+/* Utilidades propias (en Tailwind 4 solo las @utility se pueden reutilizar con @apply). */
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-lg {
+    @apply rounded-xl px-5 py-3 text-base;
+}
+
+@layer base {
+    html { -webkit-tap-highlight-color: transparent; }
+    body { @apply bg-slate-50 text-slate-800 antialiased; }
+    [x-cloak] { display: none; }
+    :focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; }
+}
+
+@layer components {
+    .field-label { @apply block text-sm font-medium text-slate-700 mb-1.5; }
+    .field-input {
+        @apply block w-full rounded-lg border-0 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300
+               placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-brand-600 disabled:bg-slate-50 disabled:text-slate-500;
+    }
+    .field-input[aria-invalid='true'] { @apply ring-red-400 focus:ring-red-500; }
+    .field-help { @apply mt-1.5 text-xs text-slate-500; }
+    .field-error { @apply mt-1.5 text-xs font-medium text-red-600; }
+
+    .btn-primary { @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700; }
+    .btn-secondary { @apply btn bg-white text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50; }
+    .btn-danger { @apply btn bg-red-600 text-white shadow-sm hover:bg-red-700; }
+    .btn-ghost { @apply btn text-slate-600 hover:bg-slate-100 hover:text-slate-900; }
+
+    .card { @apply rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/80; }
+    .card-body { @apply p-5 sm:p-6; }
+
+    .table-base { @apply min-w-full divide-y divide-slate-200 text-sm; }
+    .table-base thead th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 whitespace-nowrap; }
+    .table-base tbody td { @apply px-4 py-3 text-slate-700 align-middle; }
+    .table-base tbody tr { @apply hover:bg-slate-50/70; }
+
+    .nav-link { @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white; }
+    .nav-link-active { @apply bg-white/10 text-white; }
+    .tab { @apply whitespace-nowrap border-b-2 border-transparent px-1 pb-3 text-sm font-medium text-slate-500 hover:border-slate-300 hover:text-slate-700; }
+    .tab-active { @apply border-brand-600 text-brand-700; }
+}
+
+/* Botón propio para ver la contraseña: se oculta el que agrega Edge para no mostrar dos. */
+input[data-reveal-input]::-ms-reveal,
+input[data-reveal-input]::-ms-clear {
+    display: none;
+}
+
+/* Panel lateral (offcanvas, resources/js/ajax-nav.js): entra desde la derecha. */
+@keyframes offcanvas-in {
+    from { transform: translateX(100%); }
+}
+#offcanvas[open] {
+    animation: offcanvas-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+    #offcanvas[open] { animation: none; }
+}
+/* Dentro del panel lateral los formularios ocupan todo el ancho. */
+[data-offcanvas-body] form { max-width: none; }
+/* Al cambiar de pantalla sin recargar, el foco pasa al título (para lectores de pantalla) sin dibujar un recuadro. */
+#main h1[tabindex="-1"]:focus { outline: none; }
+/* Panel lateral ancho (data-offcanvas="wide"): fichas y formularios de varias columnas. */
+#offcanvas[data-size="wide"] { max-width: 64rem; }
+/* Barra en movimiento mientras el servidor instala una actualización (resources/js/update-progress.js). */
+@keyframes update-indeterminate { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.update-indeterminate { width: 40% !important; animation: update-indeterminate 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .update-indeterminate { width: 100% !important; animation: none; opacity: .6; } }

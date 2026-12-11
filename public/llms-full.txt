@@ -1,0 +1,934 @@
+# For-More
+
+> Grow your business with digital loyalty cards for Apple Wallet and Google Wallet. Reward customers with stamps, points, cashback and memberships.
+
+For-More is an online platform (SaaS) for businesses to create and manage loyalty programs with digital cards that their customers save in Apple Wallet (iPhone) or Google Wallet (Android), without installing an app; those who do not use Wallet open their card from a link in the browser. The business designs the card with its logo and colors, its customers sign up by scanning a QR code and the team adds or redeems from a phone browser. It operates from Honduras and the platform is available in Spanish and English; each business sets its country, currency and time zone.
+
+## Product
+
+- [Home](https://for-more.eu): what For-More is, how it works, card types, features and pricing.
+- [How it works](https://for-more.eu#como): the business creates the card, the customer saves it in their Wallet with one scan and the team stamps it on every purchase.
+- [Card types](https://for-more.eu#tipos): eight types, each for a different goal.
+- [Features](https://for-more.eu#funciones): pass messages, branch locations, automations, automatic gifts, web scanner for checkout, customers and RFM segments, referrals, API and webhooks.
+- [Frequently asked questions](https://for-more.eu#preguntas)
+
+## Card types
+
+- Stamp card: one stamp per purchase or visit; when the card is complete the customer earns their reward. For frequent purchases with a similar ticket (coffee shops, barbershops, bakeries).
+- Points card: points based on what the customer spends, redeemable for rewards of different value. Rewards those who spend more.
+- Cashback: a percentage of each purchase comes back as promotional balance for the next visit (not withdrawable as cash).
+- Discount card: instant discount at checkout that moves up a tier as the customer buys more.
+- Coupon: single-use offer to attract new customers or win back those who have not come in for a while.
+- Gift card: balance to give on special dates; whoever receives it arrives at the business as a new customer.
+- VIP membership: membership with tiers and benefits for customers who belong to a club (gyms, studios, subscription services).
+- Subscription / visit pack: prepaid sessions; each visit uses one and the customer sees how many they have left (spas, therapies, classes).
+
+## Plans and pricing
+
+Monthly prices in USD. 14-day free trial with no credit card. Paying every 3 months gives a 10 % discount; paying for the year you pay 10 months. Details in [Pricing](https://for-more.eu#precios).
+
+- Basic: $9.90 per month. 1 active card · 1 branch · 3 team users · Up to 1,000 customers · CSV/Excel export.
+- Pro: $29.90 per month. 3 active cards · 3 branches · 10 team users · Unlimited customers · RFM segments · Campaigns · Automations · Referral program · WhatsApp · CSV/Excel export.
+- Enterprise: $69.90 per month. 10 active cards · 10 branches · 50 team users · Unlimited customers · RFM segments · Campaigns · Automations · Referral program · WhatsApp · API & webhooks · CSV/Excel export.
+
+## Agencies and franchises
+
+- [Plans for agencies](https://for-more.eu/agencias): an agency or franchise manages several business sub-accounts from a single panel; each sub-account has its own panel, cards, customers, branches and team. Cards carry the brand of each business; the panel carries the For-More brand (it is not white-label).
+
+## Developers
+
+- [API documentation](https://for-more.eu/docs/api): REST API v1 for customers, cards, purchases, redemptions and webhooks. API keys are created in the business panel (depending on the plan).
+- [OpenAPI specification](https://for-more.eu/docs/openapi.json): the API openapi.json file.
+
+## Guides
+
+- [Messages on the pass](https://for-more.eu/documentacion/mensajes): Send a notice to the people who saved your card in Apple Wallet or Google Wallet.
+- [Pass location](https://for-more.eu/documentacion/ubicacion): Record where your locations are so the pass carries those coordinates.
+- [Automations](https://for-more.eu/documentacion/automatizaciones): Set up once the messages or bonuses that go out on their own when something happens with a customer.
+- [Automatic gifts](https://for-more.eu/documentacion/regalos): Credit stamps, points or credit without anyone on the team having to do it.
+- [Web scanner for your team](https://for-more.eu/documentacion/escaner): The register screen opens in the browser on a phone or computer. There’s nothing to install.
+- [Customers and RFM segments](https://for-more.eu/documentacion/crm): Everyone who gets your card is added to your customer base, with their history.
+- [Referral program](https://for-more.eu/documentacion/referidos): Your customers invite others with their own link and both get a reward.
+- [API and webhooks](https://for-more.eu/documentacion/api): Connect your POS system, your online store or another tool.
+- [Set up your business](https://for-more.eu/documentacion/configura-tu-negocio): Get your account’s name, brand, country, currency and time zone ready.
+- [Get to know your dashboard](https://for-more.eu/documentacion/conoce-el-panel): The Dashboard sums up on one screen how your loyalty program is doing.
+- [Your first day](https://for-more.eu/documentacion/tu-primer-dia): A short checklist to have everything working before your first customer arrives.
+- [Get your first customers](https://for-more.eu/documentacion/primeros-clientes): Practical ideas so your customers get the card from the very first week.
+- [Create your card on the website](https://for-more.eu/documentacion/crear-tu-tarjeta): Build your first card in a few minutes and open your account at the same time.
+- [Add another card from the dashboard](https://for-more.eu/documentacion/nuevo-programa): Create a new program once you have an account, for example one with stamps and another with a coupon.
+- [Choose the card type](https://for-more.eu/documentacion/elegir-el-tipo): Each type has its own rules. Choose based on what you want your customer to do.
+- [Program rules](https://for-more.eu/documentacion/reglas-del-programa): Adjust how much your customer earns with each purchase, when it expires and what terms they read before signing up.
+- [Additional rules and happy hours](https://for-more.eu/documentacion/horas-felices): Give more stamps, points or credit on certain days, times, branches or dates.
+- [Details you ask the customer for](https://for-more.eu/documentacion/formulario-de-inscripcion): Decide what your customer fills in to get the card.
+- [Design your card](https://for-more.eu/documentacion/diseno-de-la-tarjeta): Give your Wallet pass your brand’s colors, images and text.
+- [Rewards](https://for-more.eu/documentacion/recompensas): Define what your customer can redeem with their stamps or points.
+- [Activate and share your card](https://for-more.eu/documentacion/activar-y-compartir): Publish the program and bring your customers to the sign-up page.
+- [Stamp card](https://for-more.eu/documentacion/tarjeta-de-sellos): Best when your customers come back often for something similar, like a coffee or a haircut: each purchase or visit adds a stamp and, when the card is full, they earn their reward.
+- [Points card](https://for-more.eu/documentacion/tarjeta-de-puntos): Best when the amount of each purchase varies a lot and you want to reward those who spend more, with a catalog of rewards of different values.
+- [Cashback](https://for-more.eu/documentacion/tarjeta-de-cashback): Best when you want to give back a percentage of each purchase as credit for the next visit, without managing a rewards catalog.
+- [Discount card](https://for-more.eu/documentacion/tarjeta-de-descuento): Best when you prefer an immediate benefit: the customer gets a percentage discount on every purchase, which can grow with their tier.
+- [Coupon](https://for-more.eu/documentacion/tarjeta-cupon): Best for attracting new customers with a single-use offer that’s saved in their Wallet.
+- [Gift card](https://for-more.eu/documentacion/tarjeta-de-regalo): Best for selling a prepaid balance that the customer spends or gives away at your business, with top-ups if you allow them.
+- [VIP membership](https://for-more.eu/documentacion/tarjeta-membresia-vip): Best for gyms, studios or clubs that charge per period and include a certain number of classes or services, with benefits that improve by tier.
+- [Subscription / visit pack](https://for-more.eu/documentacion/tarjeta-paquete-de-visitas): Best when you sell sessions in advance, like 10 washes or 8 classes, and want to keep track of how many the customer has left.
+- [VIP tiers](https://for-more.eu/documentacion/tarjeta-niveles-vip): Reward your best customers with tiers like Bronze, Silver or Gold that are earned with their total spending in the program.
+- [Fidelia Business mobile app](https://for-more.eu/documentacion/app-de-escaneo): With the "Fidelia Business" app your team works from the phone: the register, customers, the dashboard and more, each person with the permissions you give them.
+- [Redeem a reward](https://for-more.eu/documentacion/canjear-recompensa): Give a reward from the catalog and deduct its cost from the customer’s card.
+- [Reverse a transaction](https://for-more.eu/documentacion/revertir-movimiento): Correct a purchase, stamp or redemption recorded by mistake without deleting the history.
+- [View a customer’s QR](https://for-more.eu/documentacion/qr-del-cliente): Show the QR of a customer’s card on screen when they don’t have their pass with them.
+- [Register a customer at the register](https://for-more.eu/documentacion/registrar-en-caja): Sign up a customer at the counter and give them their card on the spot.
+- [Team and permissions](https://for-more.eu/documentacion/equipo-y-permisos): Give each person on your team access with the role and branches that fit them.
+- [AI Assistant](https://for-more.eu/documentacion/asistente-ia): Ask how to do something in the dashboard or for ideas for your program, from the dashboard or from the app.
+- [WhatsApp and email campaigns](https://for-more.eu/documentacion/campanas-whatsapp): Send a promotion by WhatsApp or email to the customers who agreed to receive it.
+- [Promo coupons](https://for-more.eu/documentacion/cupones): Create discount codes with a validity period and a usage limit, and validate them at the register.
+- [Transactions and reports](https://for-more.eu/documentacion/movimientos-y-reportes): See how your program is doing and look up every transaction recorded at the register.
+- [Pay for or change your plan](https://for-more.eu/documentacion/plan-y-pagos): Choose your plan and how often to pay for it, pay online with PayPal or with a debit or credit card, print your receipts or cancel the plan.
+- [If your plan expires](https://for-more.eu/documentacion/cuenta-en-solo-lectura): If your trial or paid period ends without a new payment, the account becomes read-only, but you don’t lose anything.
+- [Message cap and protection](https://for-more.eu/documentacion/comunicaciones-y-proteccion): Limit how many promotions each customer receives, stop repeated earnings and link your privacy policy.
+- [Connect WhatsApp Business](https://for-more.eu/documentacion/conectar-whatsapp): Connect your WhatsApp Business number to send campaigns, automations and card links by WhatsApp.
+- [Emails from your own sender](https://for-more.eu/documentacion/remitente-propio): Have email campaigns and automations sent from your business’s address.
+- [Two-step verification](https://for-more.eu/documentacion/verificacion-en-dos-pasos): Protect your dashboard access by asking, in addition to your password, for a code from your phone.
+- [Change or recover your password](https://for-more.eu/documentacion/tu-contrasena): Change your password from the dashboard or create a new one if you forgot it.
+- [Your customers’ data requests](https://for-more.eu/documentacion/datos-de-clientes): Give a customer a copy of their data or delete it when they ask.
+- [Get your card](https://for-more.eu/documentacion/obtener-tu-tarjeta): Sign up in seconds from your phone, without downloading any app.
+- [Save your card on iPhone](https://for-more.eu/documentacion/guardar-en-iphone): Carry your card in Apple Wallet and show it at the register without looking for links.
+- [Save your card on Android](https://for-more.eu/documentacion/guardar-en-android): Carry your card in Google Wallet and show it at the register without looking for links.
+- [Recover your card](https://for-more.eu/documentacion/recuperar-tu-tarjeta): If you changed phones or deleted the pass, recover your card with the same balance.
+- [Choose which messages you receive](https://for-more.eu/documentacion/preferencias-de-mensajes): Turn WhatsApp or email messages on or off whenever you want, without losing your card.
+- [Activate your agency account](https://for-more.eu/documentacion/plan-de-agencia): With an agency plan you manage several businesses from a single account, each with its own dashboard.
+- [Create a sub-account](https://for-more.eu/documentacion/crear-subcuenta): Add a business to your agency, with its own dashboard, customers and cards.
+- [Manage a sub-account](https://for-more.eu/documentacion/entrar-a-subcuenta): Open the dashboard of any business in your agency without asking for its password.
+- [Copy a program to your sub-accounts](https://for-more.eu/documentacion/copiar-plantilla): Design a card once in your agency and distribute it to the businesses you choose.
+- [Your franchise results](https://for-more.eu/documentacion/resultados-de-franquicia): See the sales and customers of all your businesses together and compare them with each other.
+- [Paying for the agency plan](https://for-more.eu/documentacion/pagos-de-agencia): Your agency pays for a single plan that covers all its sub-accounts, plus any additional sub-accounts it needs.
+
+## Legal
+
+- [Terms and conditions](https://for-more.eu/legal/terminos)
+- [Privacy policy](https://for-more.eu/legal/privacidad)
+- [Cookie policy](https://for-more.eu/legal/cookies)
+- [Refund policy](https://for-more.eu/legal/reembolsos)
+
+## Contact
+
+- Support: [support@for-more.eu](mailto:support@for-more.eu)
+- Create a trial account: [https://for-more.eu#crear](https://for-more.eu#crear)
+
+## Optional
+
+- [Full description](https://for-more.eu/llms-full.txt): features in detail, step-by-step guides and answers to frequently asked questions.
+
+## Features in detail
+
+### Pass messages
+
+Short texts that reach the customer's phone through the pass saved in their Wallet, with no app of your own. You write a campaign, choose the customer group and send it right away or at a scheduled date and time. Google Wallet shows at most 3 notifications per pass every 24 hours and Apple decides how to present them. You can also send through WhatsApp with the business's WhatsApp Business account (Meta charges for these). Campaigns: Pro and Enterprise plans.
+
+### Pass location
+
+The address and coordinates of the branches travel inside the pass. On iPhone, Apple Wallet can suggest the pass on the lock screen near the store; it is not a guaranteed notification and Android does not show it.
+
+### Automations
+
+Messages and bonuses sent automatically when someone earns a stamp or a reward, on their birthday or when they have not come back for some days. There is a weekly cap on promotional messages per customer. Automations: Pro and Enterprise plans.
+
+### Automatic gifts
+
+Stamps, points or balance credited automatically on sign-up and on the customer's birthday. The welcome gift applies to stamp, points and cashback cards.
+
+### Web scanner for the team
+
+Checkout screen that opens in the phone's browser, with nothing to install: scan the pass's QR code (or search by phone), choose the amount and confirm. Every operation is recorded with user, branch and time, and can be reversed with a reason.
+
+### Customers and RFM segments
+
+Profile per customer with their sign-up form answers and their history of purchases and redemptions. Customers are grouped by recency, frequency and spend (champions, loyal, at risk…) and can be exported to CSV or Excel. The customer base comes with every plan. RFM segments: Pro and Enterprise plans.
+
+### Referral program
+
+Each customer has a personal link to invite others; when the invited person makes their first purchase, both get their reward. Referral program: Pro and Enterprise plans.
+
+### API and webhooks
+
+REST API and webhook notifications to connect a point-of-sale system or an online store and add stamps or points without scanning. There are no ready-made connectors for specific point-of-sale systems. API & webhooks: Enterprise plan.
+
+## Step-by-step guides
+
+### Messages on the pass
+
+Send a notice to the people who saved your card in Apple Wallet or Google Wallet. Guide: https://for-more.eu/documentacion/mensajes
+
+1. In the dashboard, go to Marketing › Campaigns and click "New campaign".
+2. Give it an internal name, choose the "Wallet pass message" channel and write the notice’s title and text.
+3. Under "Audience", decide who receives it: RFM segments, tags, a program or a branch. If you don’t select any segments, it goes to everyone.
+4. Under "Measurement", keep a control group (we suggest 10 %) to compare with those who don’t receive it. If you like, set a send date and time.
+5. Click "Save draft", check how many customers it will reach and confirm with "Send now" or "Schedule". On that same page you’ll see sent, conversion and the result against the control group.
+
+Note: Anyone who didn’t give consent or has already reached the weekly message cap shows as skipped. Each Wallet decides how to display the notice.
+
+### Pass location
+
+Record where your locations are so the pass carries those coordinates. Guide: https://for-more.eu/documentacion/ubicacion
+
+1. Go to Business › Branches and click "New branch", or edit an existing one.
+2. Fill in the name, the short code and the address.
+3. Enter the location’s latitude and longitude; you can copy them from a maps app.
+4. Leave "Active branch" checked and save. The pass includes up to 10 active branches with coordinates, with the text "You’re near" and the location’s name.
+
+Note: The coordinates go into the pass when it’s generated or updated, for example when a transaction is recorded. On iPhone, Apple Wallet may suggest the pass on the lock screen near the location; it’s not a guaranteed notification.
+
+### Automations
+
+Set up once the messages or bonuses that go out on their own when something happens with a customer. Guide: https://for-more.eu/documentacion/automatizaciones
+
+1. Go to Marketing › Automations and click "New automation", or start from a template like "Happy birthday" or "We miss you".
+2. Under "1. When", choose the trigger: getting the card, earning points or stamps, having a reward available, their birthday, N days without buying, balance about to expire, moving up a tier or a referral who completed their purchase.
+3. Under "2. Only if", limit it to certain RFM segments, a program or a minimum balance. If you leave it empty, it applies to anyone.
+4. Under "3. Do", choose "Send message" (email, WhatsApp or Wallet pass, with variables like {name} or {balance}) or "Grant bonus" with its amount.
+5. Under "Limits", set a delay, the minimum days between runs and a maximum per customer. Save with "Active" checked; from the list you can pause it and review the latest runs.
+
+Note: Channel consent is checked on every send. Promotional messages respect the weekly per-customer cap from Settings; notices about points, rewards, balance about to expire, tier or referrals don’t count toward that cap.
+
+### Automatic gifts
+
+Credit stamps, points or credit without anyone on the team having to do it. Guide: https://for-more.eu/documentacion/regalos
+
+1. Go to Loyalty › Programs & cards and open the program.
+2. Click "Rules" and, in the "Automatic gifts" box, enter the amount of the welcome gift and of the birthday gift. With 0 it isn’t given.
+3. Save with "Save changes". The welcome gift is credited as soon as the customer gets their card.
+4. The birthday gift is credited once a year, on that day, to anyone with an active card. The date is requested as optional in the sign-up form and you can correct it on the customer’s profile.
+
+Note: It works on stamp, points and cashback cards; with cashback the amount is in cents of credit. You can also set both gifts when you create your card.
+
+### Web scanner for your team
+
+The register screen opens in the browser on a phone or computer. There’s nothing to install. Guide: https://for-more.eu/documentacion/escaner
+
+1. Give your team access in Business › Team › "New user": name, email, role (for example, Cashier) and branches. If you don’t set a password, they receive an email to create one.
+2. When they log in, the cashier goes straight to the scanner; everyone else opens it from "Cashier scanner" in the menu. The branch where they are is chosen at the top.
+3. Tap "Scan QR" and point at the pass’s code. Without the pass at hand, search by card code or full phone number; if it’s someone new, register them right there.
+4. On the customer’s card, record the purchase with its amount, add a stamp per visit or redeem a reward, depending on the program type. The calculation follows the program’s rules.
+5. Below are the transactions with time, user and branch. Admins and managers can reverse one by giving the reason.
+
+### Customers and RFM segments
+
+Everyone who gets your card is added to your customer base, with their history. Guide: https://for-more.eu/documentacion/crm
+
+1. Go to Customers › Customers (CRM): you’ll see each customer’s segment, purchases, total spent, last purchase and consents.
+2. Filter by name, email or phone, segment, program, tag or whether they accept promotions, and sort by spending or by last purchase.
+3. Open a customer’s profile to see their cards and transactions, correct their details, add tags and leave internal notes.
+4. Segments (Champions, Loyal, Potential loyalists, Recent, At risk and Lost) are recalculated every day. Adjust the thresholds in Business › Settings, "RFM segmentation" section.
+5. Download the filtered list with the CSV or Excel buttons, or use those segments as a campaign audience.
+
+Note: The customer base and export come with every plan; RFM segments depend on the plan.
+
+### Referral program
+
+Your customers invite others with their own link and both get a reward. Guide: https://for-more.eu/documentacion/referidos
+
+1. Go to Loyalty › Programs & cards and open a stamp, points or cashback program.
+2. Under "Referral program", check "Enable referrals" and set the reward for the referrer, the one for the invitee, the maximum number of invitees and the minimum purchase. Save with "Save referrals".
+3. Each customer sees "Invite a friend" on their card page (it opens with "View my card" on the back of the pass) and shares their link by WhatsApp or copies it.
+4. When the invitee signs up and makes their first valid purchase, both get their reward without you having to step in.
+5. Track the results in Customers › Referrals: invitations, pending, rewarded, rejected and your best ambassadors.
+
+Note: Self-referrals, people who were already customers, anyone beyond the maximum number of invitees and bursts from the same IP are rejected.
+
+### API and webhooks
+
+Connect your POS system, your online store or another tool. Guide: https://for-more.eu/documentacion/api
+
+1. Go to Business › Developers.
+2. Under "API keys", enter the integration’s name, check only the permissions it needs and, if you like, an expiration date. Click "Create key".
+3. Copy the key right then: it’s shown only once. Give it to your developer or provider and revoke it from the same list if it’s no longer used.
+4. To receive notifications in your system, under "Webhooks" enter an HTTPS URL, check the events and click "Create webhook". Save the signing secret that appears.
+5. Under "Recent deliveries" you see each notification sent with its status and response; failed ones can be retried.
+
+Note: There are no ready-made connectors for specific POS systems: the integration is built with the API.
+
+### Set up your business
+
+Get your account’s name, brand, country, currency and time zone ready. Guide: https://for-more.eu/documentacion/configura-tu-negocio
+
+1. In the dashboard, go to Business › Settings. The details are in the "Business and brand" box.
+2. Fill in "Trade name" (required) and, if you like, "Legal name", "Phone", "Website" and "Address". The "Contact email" is shown to your customers for their privacy requests.
+3. Choose your "Country": its "Currency" and "Time zone" are suggested, and you can change them in their lists. That time is used for Dashboard dates, expirations and happy hours.
+4. Pick the "Brand color" and upload the "Business logo" (PNG or JPG, at least 160×160 px, up to 1 MB). The logo appears on the sign-up page and on the pass of cards that don’t have their own logo.
+5. Click "Save business".
+
+Note: Check the suggested currency and time zone before saving. Choose the currency before recording purchases, because changing it later doesn’t convert amounts already saved. The brand color is the starting background of the cards you create in the dashboard; existing cards keep their design.
+
+### Get to know your dashboard
+
+The Dashboard sums up on one screen how your loyalty program is doing. Guide: https://for-more.eu/documentacion/conoce-el-panel
+
+1. When you log in, the Dashboard shows the last 30 days. Change the period with "Today", "7 days", "30 days", "90 days" or "This month", or with "From" and "To"; filter by "Branch", "Program" or "Campaign" and click "Apply filters".
+2. The cards at the top give the key figures and how much they changed against the previous period: "Registered customers", "Cards issued", "Purchases recorded", "Average ticket", "Returning customers", "Rewards redeemed", "At-risk customers" and "Wallet passes".
+3. Further down are the "Sales per day" and "New customers per day" charts, "Activity by program", "Rewards ready to redeem", "Team activity" and "Recent activity", and the "Issuance and redemption by program", "Performance by branch" and "Campaign performance" tables.
+4. If you have questions about a figure, open "Metric definitions" at the bottom of the page.
+5. At the top you have the "Open scanner" and "New program" buttons, and in the top bar "Quick access" and the language menu. The side menu groups everything under General, Loyalty, Customers, Marketing and Business setup, and includes the "AI Assistant".
+6. Screens change without reloading the page. "New" and "Edit" open the form in a side panel: when you save, it closes and the list updates. Press Esc or click outside it to close it without saving.
+
+Note: Every figure comes from recorded purchases and transactions. Each user only sees the options for their role: the cashier goes straight to the scanner and doesn’t see the Dashboard. Until you have programs, you’ll see the "Get started in 3 steps" box.
+
+### Your first day
+
+A short checklist to have everything working before your first customer arrives. Guide: https://for-more.eu/documentacion/tu-primer-dia
+
+1. Create your card and check that it shows as "Active" in Loyalty › Programs & cards. If it says "Draft", open it and click "Activate".
+2. Try it yourself first: in "QR & links", scan the "General QR" with your phone’s camera, fill in the form and, if they appear, tap "Add to Apple Wallet" or "Save to Google Wallet".
+3. Print the QR with "Download SVG for printing", or each location’s QR under "QR by branch", and place it where it can be seen at the register.
+4. Give your team access in Business › Team › "New user", with the "Cashier" role and their branch.
+5. Record the first transaction: open "Cashier scanner", tap "Scan QR" and point at your card. Enter the amount under "Record purchase" and click "Credit" (with stamps you can also use "+ Stamp").
+6. Check that it appears under "Recent transactions". If it was only a test, an admin or manager can reverse it with "Reverse".
+
+Note: Your plan sets how many active programs, branches, users and customers you can have; you can see it in Business › Plan & billing. If the Wallet buttons don’t appear, the customer can show the QR from their card page at the register.
+
+### Get your first customers
+
+Practical ideas so your customers get the card from the very first week. Guide: https://for-more.eu/documentacion/primeros-clientes
+
+1. Put the printed QR where people see it when they pay: register, tables or door. The customer scans it with their camera, fills in the form and saves their card, without installing any app.
+2. Ask your team to offer it at checkout. If the customer is in a hurry, the cashier opens "Register new customer at the register" in the scanner, fills in "Program", "Name" and "Phone", checks the consent box and clicks "Register and issue card".
+3. Then, under "Give the card to the customer", the customer scans that code with their phone to open their card and save it to their Wallet.
+4. Share the online link from "QR & links": use the "Share" buttons (WhatsApp, Email, Facebook and X) or click "Copy" to paste it into your statuses, bio or posts.
+5. Give them a reason to sign up: a "Welcome gift" in the program’s "Rules" means the card doesn’t start empty. With stamps and points, the sign-up page announces it.
+
+Note: If someone who is already registered signs up again, no new card is created: we send the link to their registered email or WhatsApp.
+
+### Create your card on the website
+
+Build your first card in a few minutes and open your account at the same time. Guide: https://for-more.eu/documentacion/crear-tu-tarjeta
+
+1. On the home page, click "Create my card" or scroll down to the builder section. It comes with a sample business’s details: replace them with yours and move on with "Next".
+2. Under "Type", choose the program type and the code your team scans ("QR code (recommended)" or "PDF417").
+3. Under "Design", enter the name of your business and of the card, upload a logo and images if you have them, and choose colors and the two visible fields. The preview shows every change.
+4. Under "Settings" and "Information", define how customers earn and the reward, the country and currency, the location, the sign-up form, the text on the back, the links and the terms. Depending on the type, you’ll also see expiration, happy hours, gifts, notifications and referrals.
+5. Under "Your account", choose the plan and how often you’d pay, and enter your name, email, phone and password. No credit card is required.
+6. When you finish, you’re already logged in: "Go to my dashboard" opens your program and "Share my card" opens its QR codes and links. The card is active.
+
+Note: Your progress is saved only in that browser; large images are lost if you reload the page. The builder is for opening a new account: if you already have one, create more cards from the dashboard. Afterwards you can adjust almost everything from the dashboard, except the program type.
+
+### Add another card from the dashboard
+
+Create a new program once you have an account, for example one with stamps and another with a coupon. Guide: https://for-more.eu/documentacion/nuevo-programa
+
+1. Go to Loyalty › Programs & cards and click "New program". It’s also on the Dashboard.
+2. Under "What type of card do you want to create?", choose one of the eight types.
+3. Under "General details", enter the "Program name", a "Short description" and the "Program terms". The last two are shown on the sign-up page and on the back of the pass.
+4. Fill in the rules for the chosen type. With stamps, points and cashback, also set the "Automatic gifts".
+5. Click "Create and design card". The program is saved as a draft and you go straight to its design.
+6. To start from a program you already have, open it and click "Duplicate": "… (copy)" is created as a draft with its rules, rewards, tiers, additional rules and design.
+
+Note: Once created, the type can’t be changed. It starts with the standard sign-up form; you can customize it in "Rules". To duplicate and to activate, you need room within your plan’s active program limit.
+
+### Choose the card type
+
+Each type has its own rules. Choose based on what you want your customer to do. Guide: https://for-more.eu/documentacion/elegir-el-tipo
+
+1. If you want them to come back often, use the "Stamp card": one stamp per purchase or visit and a reward when it’s full. It works very well in coffee shops, barbershops and car washes.
+2. If you want to reward how much they spend, use the "Points card", with points they exchange for rewards from a catalog, or "Cashback", which returns a percentage as credit for their next visit.
+3. If you want to give ongoing benefits, use the "Discount card", with a percentage that moves up a tier based on spending, or the "VIP membership", with tiers, a discount and uses included per period.
+4. If you want to attract customers or sell in advance, use the "Coupon" (a single-use offer), the "Gift card" (a balance to spend, with optional top-ups) or the "Subscription / visit pack" (for example, 10 sessions: each visit uses one).
+5. In the website builder you can go back to the "Type" step and change your mind. In the dashboard the type is fixed: if you made a mistake, create another program.
+
+Note: Automatic gifts, additional rules and referrals are only available for stamps, points and cashback. Rewards, for stamps and points. VIP tiers, for points, cashback, discount and membership.
+
+### Program rules
+
+Adjust how much your customer earns with each purchase, when it expires and what terms they read before signing up. Guide: https://for-more.eu/documentacion/reglas-del-programa
+
+1. Go to Loyalty › Programs & cards, open the program and click "Rules".
+2. Review the "Program name", the "Short description" and the "Program terms".
+3. Under "Earning rules", change the fields for your type. With stamps, for example: "Stamps to complete the card", "Stamps per purchase" or "Or: one stamp for every", "Minimum purchase for a stamp" and "Maximum stamps per purchase". With points: "Points awarded" "For every (purchase amount)".
+4. Decide whether earnings expire with the days-of-inactivity field, for example "Points expire after days of inactivity (0 = never)".
+5. If you no longer want new sign-ups but still want to serve people who have a card, uncheck "Public sign-up open".
+6. Under "Sign-up form", choose the standard form or a custom one with the details you want to ask for, and save with "Save changes".
+
+Note: Changes apply to future transactions: earlier transactions keep the rule they were calculated with. With stamps, if you change the stamps needed to complete the card or the "Reward for completing", the completion reward adjusts automatically.
+
+### Additional rules and happy hours
+
+Give more stamps, points or credit on certain days, times, branches or dates. Guide: https://for-more.eu/documentacion/horas-felices
+
+1. Open a stamp, points or cashback program and scroll down to "Additional rules".
+2. Enter a "Name" (for example, "Double on Tuesdays"), choose the "Type": "Multiplier" (a value of 2 doubles what’s earned) or "Fixed bonus" (adds that amount), and set the "Value".
+3. Limit it if you like: "Days (optional)", "Branches (optional)", "From" and "To" dates, or "Minimum purchase". On a computer, hold Ctrl (Cmd on Mac) to select several days or branches.
+4. For a happy hour, fill in "Start time (optional)" and "End time", and click "Add rule".
+5. The rule appears in the list. Tap "Active" or "Inactive" to turn it on or off without losing it, "Edit" to change its value, days, hours or dates, or the trash can to delete it.
+
+Note: It applies when the team records a purchase with an amount, not with "+ Stamp". If several rules match, they all apply, and with stamps the per-purchase maximum is never exceeded. Times are in your business’s time zone; 22:00 to 02:00 crosses midnight. If you created the card on the website, your happy hours already appear here.
+
+### Details you ask the customer for
+
+Decide what your customer fills in to get the card. Guide: https://for-more.eu/documentacion/formulario-de-inscripcion
+
+1. When you create your card on the website, you reach the "Sign-up form" step. It already includes First name, Last name, Phone (WhatsApp), Email and Date of birth.
+2. To change it later, or on a card created in the dashboard, open the program, click "Rules" and under "Sign-up form" choose "Custom form".
+3. Add fields ("+ Add field" on the website, "Add field" in the dashboard), choose the type (First name, Last name, Phone, Email, Date of birth, Text, Number, Date or Link) and enter the label the customer will see. Remove what you don’t need (12 fields maximum).
+4. Check "Required" for the details that can’t be missing. The form must ask for the name, and either the phone or the email has to be required to identify each customer.
+5. Save. Answers to the extra fields appear on the customer’s profile, under "Form details". To go back to the basic form, choose "Standard form" in "Rules".
+
+Note: The standard form requires full name and phone, with email and date of birth optional. Only ask for what you’ll use: a short form is filled in faster. In every case the customer accepts the terms and decides whether they want to receive promotions by WhatsApp or email.
+
+### Design your card
+
+Give your Wallet pass your brand’s colors, images and text. Guide: https://for-more.eu/documentacion/diseno-de-la-tarjeta
+
+1. Open the program and click "Design". On the right you see an "Apple Wallet" and "Google Wallet" preview that changes as you edit.
+2. Under "Code", choose "QR (recommended)" or "PDF417". Under "Colors", adjust "Background", "Text" and "Labels" with good contrast.
+3. Under "Text", fill in the "Text next to the logo", a "Featured message (optional)" and the "Information on the back of the pass" (hours, address, social media).
+4. Under "Images", upload the "Logo (PNG or JPG)" (min. 160×50 px), the "Square icon" (min. 87×87 px) and the "Strip / main image" (3:1 ratio, min. 750×246 px). With stamps, also choose the stamp icons and colors.
+5. Under "Visible fields", decide what "Field 1" and "Field 2" show (progress, balance, tier, name…). Under "Links", add up to 5 https:// addresses and, under "Terms", the link to your full terms.
+6. Click "Save design". If the program is active, passes already issued are updated too.
+
+Note: Changing the featured message sends a notification to the customer’s phone. The program type and the card number never change. The preview is approximate: Apple and Google apply their own styling.
+
+### Rewards
+
+Define what your customer can redeem with their stamps or points. Guide: https://for-more.eu/documentacion/recompensas
+
+1. Open a stamp or points program and find the "Rewards" section. With stamps, the reward for completing the card is created automatically from the "Reward for completing" and is renamed if you change it in "Rules".
+2. Under "New reward", enter the name and the "Cost" in stamps or points. If you like, fill in the "Stock" (empty = unlimited) and the "Actual cost", what it costs you to give it: the Dashboard uses it to estimate the cost of what’s redeemed. Click "Add".
+3. To change it, click "Edit" on its row. There you can also set a "Description", a "Max. per customer" and, if the program has tiers, the "Minimum tier" to redeem it. Save with "Save".
+4. To withdraw it for a while, tap "Active · deactivate"; with "Inactive · activate" it becomes available again. To remove it, use the trash can: if it already has redemptions it isn’t deleted, it’s deactivated to keep the history.
+5. Your customer sees their progress on their card page and, when they reach it, the message "Available! Ask for it at the register.". The cashier gives it from "Redeem reward" in the scanner.
+
+Note: Changes apply to future redemptions; those already made keep their details. The other types don’t use rewards, because their benefit is the balance, the discount or the uses.
+
+### Activate and share your card
+
+Publish the program and bring your customers to the sign-up page. Guide: https://for-more.eu/documentacion/activar-y-compartir
+
+1. Open the program in Loyalty › Programs & cards. If it says "Draft", click "Activate" (in "Design" the button is called "Publish program").
+2. Click "QR & links". Under "General QR", use "Download SVG for printing" to get a good-quality QR.
+3. Under "Sign-up link", click "Copy" or share directly with the WhatsApp, Email, Facebook or X buttons.
+4. Under "QR by branch", each active branch has its own QR, with "Download" and "Copy link". Whoever signs up with that QR is linked to that branch for your reports and campaigns.
+5. To know where they come from, under "Track where sign-ups come from" tap a tag (instagram, facebook, whatsapp or volante) or type your own and click "Apply tag". The link, the share buttons and every QR on the page carry it, and the customer’s profile shows, for example, "Public form · instagram".
+
+Note: While the program isn’t active, the sign-up page says it’s unavailable. "Pause" closes new sign-ups; to close them without pausing, uncheck "Public sign-up open" in "Rules". "Archive" withdraws it completely: it accepts no sign-ups or register transactions until you click "Restore", which leaves it paused. Cards created on the website are already active.
+
+### Stamp card
+
+Best when your customers come back often for something similar, like a coffee or a haircut: each purchase or visit adds a stamp and, when the card is full, they earn their reward. Guide: https://for-more.eu/documentacion/tarjeta-de-sellos
+
+1. In Loyalty › Programs & cards click "New program", choose "Stamp card" and fill in the "General details": name, short description and terms.
+2. In the rules, set "Stamps to complete the card" (2 to 30) and the "Reward for completing". The program’s first reward is created automatically with that name and that number of stamps.
+3. Choose how stamps are earned: "Stamps per purchase" gives a fixed amount on each purchase; if you fill in "Or: one stamp for every" (for example, L 100), it counts by amount and a L 350 purchase gives 3 stamps. A purchase below the "Minimum purchase for a stamp" is recorded but adds no stamps.
+4. Adjust the "Maximum stamps per purchase" and, if you want them to expire, "Stamps expire after days of inactivity (0 = never)". Click "Create and design card", finish the design and, on the program page, click "Activate". Under "Rewards" you can add other rewards with their own stamp cost.
+5. At the register, with the customer’s card open, enter the amount under "Record purchase" and click "Credit", or use "Stamp without amount (visit)" and "+ Stamp". In the scanning app they’re on the "Earn" tab as "Record purchase" and "Add stamp".
+6. To give the reward, tap it under "Redeem reward" ("Redeem" tab in the app) and confirm: the stamps it costs are deducted and a "Redemption code" appears. Extra stamps stay on the card for the next round, and the card shows under "Rewards" how many full rewards it has.
+
+Note: Neither "Credit" nor "+ Stamp" gives more stamps than the "Maximum stamps per purchase": the "Stamp without amount (visit)" field and the app’s stamp selector don’t go past that number. If you change the stamp goal, the reward that cost the previous goal now costs the new one. To avoid duplicate entries, set the "Wait between earnings on the same card (s)" and the "Max. earnings per card / day" in Business › Settings.
+
+### Points card
+
+Best when the amount of each purchase varies a lot and you want to reward those who spend more, with a catalog of rewards of different values. Guide: https://for-more.eu/documentacion/tarjeta-de-puntos
+
+1. In Loyalty › Programs & cards click "New program", choose "Points card" and fill in the "General details".
+2. Set the conversion with "Points awarded" and "For every (purchase amount)": with 10 points for every L 100, a L 250 purchase adds 25 points. Under "Rounding" you decide what happens with fractions: "Down", "To the nearest" or "Up".
+3. Adjust the "Minimum purchase", the "Maximum points per purchase (0 = no limit)" and "Points expire after days of inactivity (0 = never)", which defaults to 365. Any transaction on the card resets that count. Create the program with "Create and design card".
+4. On the program page, build the catalog under "Rewards": name, "Cost" in points, "Stock" (empty is unlimited) and the "Actual cost" to the business. Then click "Activate".
+5. At the register, enter the amount under "Record purchase" and click "Credit": the system calculates the points. To redeem, "Redeem reward" only enables the rewards the balance covers; on confirming, the cost is deducted, the remaining points stay on the card and a "Redemption code" appears.
+
+Note: The card shows the "Next reward" and how many points are still needed. If you add "VIP tiers", each tier’s "Multiplier" increases the points from each purchase. When a reward’s stock reaches 0, it can no longer be redeemed.
+
+### Cashback
+
+Best when you want to give back a percentage of each purchase as credit for the next visit, without managing a rewards catalog. Guide: https://for-more.eu/documentacion/tarjeta-de-cashback
+
+1. In Loyalty › Programs & cards click "New program", choose "Cashback" and fill in the "General details".
+2. Set the "Cashback percentage" (with 5 %, a L 400 purchase gives back L 20), the "Minimum purchase" and the "Maximum per purchase (0 = no limit)".
+3. With "Maximum percentage of a purchase payable with credit" you limit how much of each bill can be covered with credit; it defaults to 50 %. With "Credit expires after days of inactivity (0 = never)" you decide when it expires; it defaults to 180.
+4. Create the program, design the card and click "Activate". At the register, record each purchase under "Record purchase" with "Credit" and the credit is added automatically.
+5. To use the credit, enter the "Credit to apply" and the "Purchase total" and click "Deduct" (in the app, "Redeem" tab › "Apply credit"). If you ask for more than allowed, the system tells you the maximum that applies to that purchase.
+
+Note: The credit is promotional: it can’t be withdrawn or transferred, and the pass says so. Applying credit doesn’t record the purchase; if it should also earn, record it separately under "Record purchase". If you add VIP tiers, their "Multiplier" multiplies the cashback (×2 with 5 % gives back 10 %).
+
+### Discount card
+
+Best when you prefer an immediate benefit: the customer gets a percentage discount on every purchase, which can grow with their tier. Guide: https://for-more.eu/documentacion/tarjeta-de-descuento
+
+1. In Loyalty › Programs & cards click "New program", choose "Discount card" and fill in the "General details".
+2. Set the "Base discount", the "Minimum purchase to apply the discount" and the "Maximum discount per purchase (0 = no limit)". Create the program, design the card and click "Activate".
+3. If you want the discount to grow, add tiers under "VIP tiers" with their "From" amount and their "Discount %". A tier with 0 % uses the base discount.
+4. At the register, enter the total under "Record purchase" and click "Credit". The confirmation message shows the "Discount to apply", which you subtract when charging.
+5. Each recorded purchase adds to the customer’s total spending. When they reach a tier’s amount they move up automatically, and their new discount applies from the next purchase.
+
+Note: This card has no balance or rewards: the pass shows the current discount and the customer’s tier. If the purchase doesn’t reach the minimum, it’s recorded without a discount.
+
+### Coupon
+
+Best for attracting new customers with a single-use offer that’s saved in their Wallet. Guide: https://for-more.eu/documentacion/tarjeta-cupon
+
+1. In Loyalty › Programs & cards click "New program", choose "Coupon" and fill in the "General details".
+2. Write the "Offer" as the customer will see it and choose the "Benefit type": "Percentage", "Fixed amount" or "Free product". Fill in only the matching field: "Percentage (if applicable)" or "Fixed amount (if applicable)".
+3. Set the "Minimum purchase" and the "Validity in days from when it’s obtained" (1 to 365). Create the program, design the card, click "Activate" and share the code from "QR & links".
+4. At the register, the card shows the offer: enter the "Purchase amount", click "Use coupon" and confirm. With a percentage or fixed amount, the message shows the discount to apply; with "Free product", hand over what the offer says.
+5. Once used, the card is marked "Used" and can’t be used again. If the purchase doesn’t reach the minimum, the system rejects it and the coupon remains available.
+
+Note: Each customer gets this coupon only once per program. It’s not the same as the codes in Loyalty › Coupons, which are applied from "Apply promo coupon" on the customer’s card.
+
+### Gift card
+
+Best for selling a prepaid balance that the customer spends or gives away at your business, with top-ups if you allow them. Guide: https://for-more.eu/documentacion/tarjeta-de-regalo
+
+1. In Loyalty › Programs & cards click "New program", choose "Gift card" and fill in the "General details".
+2. Decide whether to check "Allow top-ups", set each card’s "Maximum balance" and the "Validity in days from issue (0 = no expiration)", which defaults to 365. Create the program, design the card and click "Activate".
+3. The card starts with no balance. When the customer pays, open their card at the register, enter the amount under "Load gift balance" and click "Load" (in the app, "Load balance"), confirming that you received the payment.
+4. To spend it, enter the amount under "Spend" and click "Deduct" (in the app, "Redeem" tab › "Record spend"). If the spend exceeds the balance, the system rejects it and shows what’s available: deduct that amount and charge the difference separately.
+5. Without top-ups, the card accepts a single load. No load can push the balance above the "Maximum balance".
+
+Note: Validity counts from when the card is issued and doesn’t restart with top-ups. When it expires, the card becomes "Expired" and the remaining balance is written off.
+
+### VIP membership
+
+Best for gyms, studios or clubs that charge per period and include a certain number of classes or services, with benefits that improve by tier. Guide: https://for-more.eu/documentacion/tarjeta-membresia-vip
+
+1. In Loyalty › Programs & cards click "New program", choose "VIP membership" and fill in the "General details".
+2. Set the "Period length (days)", the "Uses included without a tier" and the "Name of the uses" (for example, "Classes"). Check "Move up tiers automatically based on total spending" if you want the tier to change with what the customer spends. If you charge for the membership before granting access, uncheck "Credit the uses on sign-up".
+3. Create the program and, under "VIP tiers", add tiers with their "From" amount, their "Discount %" and their "Uses/period". Design the card and click "Activate".
+4. When they get the card, the customer receives the "Uses included without a tier" and their first period begins. If you unchecked "Credit the uses on sign-up", the card starts with no uses and the period begins when you click "Renew" as you charge them. At the register, each visit is deducted under "Use classes" (or the name you chose) with "Deduct".
+5. Record their purchases under "Record purchase" with "Credit": the message shows their tier discount, if any, and the spending counts toward moving up a tier. The uses of a new tier arrive with the next renewal.
+6. When they pay for the next period, click "Renew" ("Renew membership for … days"). Uses they didn’t take expire, the new period’s uses are credited and validity counts again from that day, even if the card had already expired.
+
+Note: If it isn’t renewed in time, when the period ends the card becomes "Expired" and its uses are written off. With "Credit the uses on sign-up" checked (the usual setting in existing programs) the card has uses from day one. On the customer’s profile (Customers), "Tier and uses" lets you change their tier manually or click "Refill uses" to top up the period’s uses without changing the validity; both actions are recorded in the audit log.
+
+### Subscription / visit pack
+
+Best when you sell sessions in advance, like 10 washes or 8 classes, and want to keep track of how many the customer has left. Guide: https://for-more.eu/documentacion/tarjeta-paquete-de-visitas
+
+1. In Loyalty › Programs & cards click "New program", choose "Subscription / visit pack" and fill in the "General details".
+2. Set the "Visits per pack" (1 to 500), the "Service name" (for example, "Sessions") and the "Pack validity in days (0 = no expiration)", which defaults to 90. If you enter the "Pack price", each load counts as a sale of that amount on the Dashboard; with 0 no sale is recorded. You charge for it at your register.
+3. Create the program, design the card and click "Activate". Each customer’s card starts with 0 visits available.
+4. When the customer pays, open their card at the register and click "Load pack" ("New pack of …"), also on the app’s "Earn" tab. The pack’s visits are added and validity starts counting from that day.
+5. On each visit, enter how many they use under "Use sessions" (or the name of your service) and click "Deduct". If they don’t have enough, the system rejects it and shows the ones available.
+
+Note: If a pack load is reversed, its sale is canceled too. If they buy a new pack before finishing the previous one, the remaining visits are kept and added. When validity expires, the card becomes "Expired" and the remaining visits are written off; "Load pack" reactivates it.
+
+### VIP tiers
+
+Reward your best customers with tiers like Bronze, Silver or Gold that are earned with their total spending in the program. Guide: https://for-more.eu/documentacion/tarjeta-niveles-vip
+
+1. Tiers exist on points, cashback, discount and VIP membership cards. Open the program in Loyalty › Programs & cards and scroll down to "VIP tiers".
+2. Add each tier with its name under "Tier" and, under "From", the total spending that reaches it. Each tier needs a different amount; a tier from 0 is given to any customer with their first purchase.
+3. Define what each tier earns: "Discount %" applies to discount cards (with 0 % the base discount is used) and to memberships; "Multiplier" (1 to 10) increases points on points cards; "Uses/period" sets membership uses. With cashback, the "Multiplier" also multiplies the cashback percentage.
+4. The customer moves up automatically: each purchase recorded at the register adds to their spending in that program and, once recorded, they land in the highest tier whose "From" they’ve reached. The new tier’s benefits count from the next purchase (the register message says so: "Moves up to tier …! Benefits apply from the next purchase"); with memberships, its uses arrive with the next renewal.
+5. The spending the customer already had also counts: when you create tiers, each customer is placed in theirs with their next purchase. If a purchase is reversed, their spending goes down and they may drop a tier.
+6. To correct a tier, click "Edit" on its row: change the name, the "From" amount, the "Discount %", the "Multiplier", the "Uses/period", the "Benefits" (a note you see in this list) or the color. To move a customer manually, open their profile in Customers and use "Change tier".
+
+Note: With memberships, the automatic change only happens if "Move up tiers automatically based on total spending" is checked. Where the change is automatic, the next purchase places the customer by their spending again, even if you changed them manually. A tier with assigned customers can’t be deleted.
+
+### Fidelia Business mobile app
+
+With the "Fidelia Business" app your team works from the phone: the register, customers, the dashboard and more, each person with the permissions you give them. Guide: https://for-more.eu/documentacion/app-de-escaneo
+
+1. Install the "Fidelia Business" app on your team’s phones (Android or iPhone). If you’d rather not install anything, the web scanner does the register work from the browser.
+2. Open the app, choose "English" or "Español" at the top and sign in with your dashboard "Email" and "Password". If the user has two-step verification, also enter the 6-digit "Verification code".
+3. Each person sees only what their permissions allow: "Scan" (the register), "Home" (sales, key figures and quick actions), "Customers" and "Menu" (transactions, programs, coupons, campaigns, branches, team, audit log and language). Under "In the web panel" are the options that open the dashboard in the browser without signing in again, and the purple floating button opens the "AI Assistant".
+4. The camera opens automatically; allow it if the phone asks. At the top you see the business and the branch: if you have several, tap the branch name (or "More options" › "Change branch") and choose under "Which branch are you at?". You also have "Switch camera" and "Flashlight".
+5. Point at the QR on the customer’s pass. With "Stamp on scan" turned on, scanning a stamp card adds 1 stamp instantly; points, balance or coupon cards open so you can choose the transaction. Without the pass at hand, enter the "Card code or full phone number"; if there are several cards, choose one under "Choose the card". Below the search box are "Register new customer" and "Validate redemption code".
+6. On the card, use the "Earn" tab (for example "Add stamp" or "Record purchase" with the "Purchase amount") or "Redeem" (rewards, deduct balance or uses, or "Use coupon"). What appears depends on the program type. Further down, "Promo coupon" applies a code from Loyalty › Coupons. When you confirm, the "Transaction successful" message shows the result and, if it was a redemption, the "Redemption code". Below are the "Recent transactions": if you have permission to reverse, tap "Reverse" next to the transaction and enter the "Reason". Tap "Scan another card" to continue.
+
+Note: The session lasts 90 days and ends automatically if you deactivate the user, their password changes or they lose all their permissions. If the card earned a few seconds ago, a second entry is rejected (adjust it in Business › Settings, "Wait between earnings on the same card (s)"). The stamp selector doesn’t go past the program’s "Maximum stamps per purchase". The QR for "Give the card to the customer" is in the web scanner.
+
+### Redeem a reward
+
+Give a reward from the catalog and deduct its cost from the customer’s card. Guide: https://for-more.eu/documentacion/canjear-recompensa
+
+1. Have your rewards ready in Loyalty › Programs & cards: open the program and, under "Rewards", enter the "New reward", its "Cost", the "Stock" if it’s limited and click "Add".
+2. At the register, scan the QR on the pass or look up the card by its code or the customer’s full phone number.
+3. In the web scanner, scroll down to "Redeem reward": the ones the customer can already reach are in green and the others in gray. In the app, open the "Redeem" tab and check the "Available balance" under "Rewards".
+4. Tap the reward and confirm the "Redeem… for…?" message. The cost is deducted from the stamp or points balance.
+5. The 8-character "Redemption code" appears. Hand over the reward; the code is also saved on the customer’s profile, under "Activity".
+6. If the customer receives the reward later, open "Validate redemption code" (in the web scanner and in the app, below the search box), enter the code and click "Validate": you’ll see the reward, the customer, the date and the status. Hand over the reward and click "Mark as delivered".
+
+Note: Only stamp and points cards use rewards. The redemption is rejected if the card isn’t active, if the balance isn’t enough or if the reward is out of stock. A reward is marked as delivered only once: if it was already delivered, you’ll see "Delivered" with the date and who delivered it; a reversed redemption can’t be delivered. If you made a mistake, reverse the redemption transaction: the balance comes back and the stock is restored.
+
+### Reverse a transaction
+
+Correct a purchase, stamp or redemption recorded by mistake without deleting the history. Guide: https://for-more.eu/documentacion/revertir-movimiento
+
+1. The Owner, the Admin and the Branch manager can do it ("Reverse transactions" permission); the manager, only on transactions from their branches. The Cashier doesn’t see this option.
+2. From the register: open the card in the web scanner. Under "Recent transactions", enter the "Reason" next to the transaction (at least 5 characters), click "Reverse" and confirm. In the scanning app, tap "Reverse" next to the transaction, enter the "Reason" and tap "Reverse".
+3. From the dashboard: go to Loyalty › Transactions and find the transaction with the filters (for example "Card" with its code). Click "Reverse", enter the "Reason (required)" and click "Confirm reversal".
+4. A "Reversal" transaction is created with the reason and the original is marked "Reversed". If it was a purchase, it’s canceled and the tier is recalculated; if it was a redemption, the balance comes back and the stock is restored.
+5. If the customer already used that balance, the system won’t let you reverse it. In that case open their profile in Customers › Customers (CRM) and, under "Cards and programs", use "Manual balance adjustment" with the "Amount (±)" and the "Reason", and click "Adjust".
+
+Note: Reversals and expirations can’t be reversed. Every reversal and every adjustment is recorded with user, date and reason. In the app, "Reverse" only appears on transactions from your branches that haven’t been reversed yet.
+
+### View a customer’s QR
+
+Show the QR of a customer’s card on screen when they don’t have their pass with them. Guide: https://for-more.eu/documentacion/qr-del-cliente
+
+1. Go to Customers › Customers (CRM) and find the person under "Search" by name, email or phone; click "Filter".
+2. In the "Card" column, click "QR". A window opens with each of the customer’s cards: the program, its status, the QR code and the 20-character code.
+3. Scan that QR from the screen with the "Fidelia Business" app or with the web scanner on another device, or enter the code under "Card code or full phone number".
+4. If you’ll work from that same computer, click "Use at the register" and the card opens in the web scanner. Close the window with the X.
+
+Note: It’s the same code as the pass in Apple Wallet or Google Wallet. The Owner, the Admin and the Branch manager see this list; the Cashier searches by full phone number or code from the scanner. On the customer’s profile, the "Open at register" button also opens their card at the register.
+
+### Register a customer at the register
+
+Sign up a customer at the counter and give them their card on the spot. Guide: https://for-more.eu/documentacion/registrar-en-caja
+
+1. Open the web scanner (Cashier scanner) or the "Fidelia Business" app and check at the top that the branch you’re at is selected: the customer is linked to it.
+2. Below the search box, open "Register new customer at the register" (in the app, "Register new customer"). Choose the "Program" and enter the "Name", the "Phone" and, if you like, the "Email (optional)".
+3. Check "The customer accepted the program terms and the processing of their data" (required) and, only if the customer authorizes it, "The customer accepts promotions by WhatsApp".
+4. Click "Register and issue card". Their card opens, ready to record the first purchase. If the phone or email was already registered, you’ll see "The customer already existed; their card is being used."
+5. In the web scanner, open "Give the card to the customer": the customer scans that QR with their phone to open their card and save it to Apple Wallet or Google Wallet.
+
+Note: The option only appears if you have at least one active program. If the program has a welcome gift, it’s credited when the card is issued.
+
+### Team and permissions
+
+Give each person on your team access with the role and branches that fit them. Guide: https://for-more.eu/documentacion/equipo-y-permisos
+
+1. Go to Business › Team and click "New user". The form opens in a side panel, without leaving the list.
+2. Enter the "Name" and the "Email (login username)" and choose the "Role": Cashier (scan, earn and redeem only), Branch manager (also sees the dashboard, transactions, customers and campaigns, leaves notes and reverses), Admin (everything except the plan and billing) or Owner (everything; only another owner can assign it).
+3. Leave the "Password (optional)" empty so they receive an email and create their own, or enter one of at least 10 characters with letters and numbers. Under "Assigned branches (managers and cashiers)", check where they work. Owners and admins work in all of them; a manager or cashier with no branch can’t use the register.
+4. Under "Permissions", choosing the role ticks its permissions. Tick or untick them to give this person exactly what they need, for example a cashier who can also see customers. You can’t grant a permission you don’t have yourself.
+5. Leave "Active user" checked and click "Save". The cashier goes straight to the scanner; everyone else, to the dashboard.
+6. To change a person’s access, click their name or "Edit". To remove it, uncheck "Active user". At the bottom of the page, "Permissions by role" shows what each role includes.
+
+Note: The number of users depends on your plan. There must always be an active owner and you can’t deactivate your own user. Permission changes apply at once in the dashboard and in the Fidelia Business app. Each person can turn on two-step verification in "Account security"; in the list you’ll see the 2FA label.
+
+### AI Assistant
+
+Ask how to do something in the dashboard or for ideas for your program, from the dashboard or from the app. Guide: https://for-more.eu/documentacion/asistente-ia
+
+1. In the dashboard, open "AI Assistant" in the side menu (General). In the Fidelia Business app, tap the purple floating button at the bottom right.
+2. Type your question or tap an example, such as "How do I create a 2-for-1 coupon for this weekend?" or "Give me 3 reward ideas for my program", and click "Ask".
+3. The answer explains the steps with the names of the menus and buttons and links to the guide that covers it. It also suggests rewards, campaigns and message texts that fit your business.
+4. Keep asking in the same conversation to refine the answer. Click "New conversation" to start over.
+
+Note: The assistant only reads and advises: it never changes anything in your account. Each conversation holds up to 10 questions and each business up to 60 a day. It appears when the platform has it turned on and the person has the "View dashboard and metrics" permission. It can make mistakes: check the steps in the guide it links.
+
+### WhatsApp and email campaigns
+
+Send a promotion by WhatsApp or email to the customers who agreed to receive it. Guide: https://for-more.eu/documentacion/campanas-whatsapp
+
+1. WhatsApp only: go to Business › Settings › "WhatsApp". Fill in "Phone number ID", "Permanent access token", "Template name" and "Template language", turn on "Integration active" and click "Verify and save". If you want emails to come from your own address, first set up "Email (SMTP)" in the same menu.
+2. Go to Marketing › Campaigns and click "New campaign". Enter the "Internal name" and, under "Channel", choose "WhatsApp" or "Email".
+3. For email, the "Subject (email) / title (Wallet)" is the subject. In "Message" you can use {name}, {business}, {program}, {balance} and {link}. On WhatsApp, the message fills in the variable of your approved template.
+4. Define the "Audience" (RFM segments, tags, program or branch) and, under "Measurement", the "Control group (%)" and the date if you want to schedule it. Click "Save draft".
+5. Check how many customers it will reach and confirm with "Send now" or "Schedule". On the same page you see sent, skipped, conversion and the comparison with the control group.
+
+Note: WhatsApp requires a WhatsApp Business account verified with Meta, an enabled number and an approved template with a body variable; Meta charges for each conversation directly. Only people who accepted promotions on that channel receive the message, and the weekly cap from Settings is respected; every promotion includes an unsubscribe link (on WhatsApp, at the end of the text). If the account is read-only, a scheduled campaign waits until it can operate again. Email campaigns only require a plan with Campaigns.
+
+### Promo coupons
+
+Create discount codes with a validity period and a usage limit, and validate them at the register. Guide: https://for-more.eu/documentacion/cupones
+
+1. Go to Loyalty › Coupons and click "New coupon". The "Code" is suggested; you can change it to one like BIENVENIDA10 (letters, numbers and hyphens).
+2. Enter the "Internal name / product" and choose the "Benefit type": "Percentage", "Fixed amount" or "Free product". Put the number under "Value (% or amount)"; for a free product leave 0 and write the product in the name.
+3. If needed, set the "Minimum purchase", the "Total uses (empty = unlimited)", the "Uses per customer" and the "From" and "To" dates. For a coupon for a single customer, enter their full phone number or email under "Personal coupon (optional)". Leave "Coupon active" checked and click "Save coupon".
+4. Share the code with your customers, for example within a campaign’s text. In the list, personal coupons show "Personal:" with the customer’s name.
+5. At the register, open the customer’s card and expand "Apply promo coupon" in the web scanner (in the app, "Promo coupon"). Enter the "Code" and the purchase "Amount"; leave "Also record the purchase" checked to add the purchase to the card for the already-discounted amount. Click "Validate and apply": you’ll see the discount to apply or the product to hand over.
+
+Note: Fidelia validates the coupon and counts it as used, but you apply the discount at your register. It’s rejected if it’s inactive, expired, doesn’t reach the minimum purchase, has run out of uses or is personal to another customer. If the purchase can’t be recorded (for example, the card is suspended), the coupon isn’t counted either. "Also record the purchase" only appears on cards that record purchases.
+
+### Transactions and reports
+
+See how your program is doing and look up every transaction recorded at the register. Guide: https://for-more.eu/documentacion/movimientos-y-reportes
+
+1. Go to General › Dashboard. It shows the last 30 days; change "From", "To", "Branch", "Program" or "Campaign" and click "Apply filters".
+2. At the top are the metrics: "Registered customers", "Cards issued", "Recorded purchases", "Average ticket", "Returning customers", "Rewards redeemed", "At-risk customers" and "Passes in Wallet". At the bottom, "Metric definitions" explains each one.
+3. Further down, check "Purchases per day", "New customers per day", "Issuance and redemption by program", "Performance by branch" and "Campaign performance".
+4. For the details, go to Loyalty › Transactions and filter by "Card", "Type" (earning, redemption, reversal, adjustment…), "Program", "Branch", "From" and "To". Click "Filter".
+5. Each row shows date, customer and program, type, amount, resulting balance, details with the rules applied, and the user and branch. Tap the customer’s name to open their profile.
+6. To take the list with you, click "CSV" or "Excel" at the top right: the transactions are downloaded with the filters you have set.
+
+Note: The Owner, the Admin and the Branch manager can see it; the manager only sees the Dashboard and the transactions of their branches. Transactions are never deleted: corrections remain as reversals or adjustments. The download depends on your plan including exports.
+
+### Pay for or change your plan
+
+Choose your plan and how often to pay for it, pay online with PayPal or with a debit or credit card, print your receipts or cancel the plan. Guide: https://for-more.eu/documentacion/plan-y-pagos
+
+1. Go to Business › Plan & billing. At the top you see your current plan, its status, the "Trial until" or "Paid through" date and how much of each plan limit you use.
+2. Under "Pay for my plan", choose how often to pay: "Monthly", "Quarterly" (10 % off) or "Yearly" (2 months free). Prices are in dollars (USD).
+3. Tap a plan and click "Pay" (your current plan) or "Change and pay" (another plan). You can switch to a "Cheaper" one if your usage fits in it; if it doesn’t, its card doesn’t show the button and tells you why.
+4. Review the "Payment summary": plan, cycle, period and total. If you change plans and still have paid time, the new plan starts today and that time doesn’t carry over and isn’t refunded; to continue, check "I understand and want to change plans".
+5. Pay with your PayPal account or with a card, without creating a PayPal account. When you see "Payment confirmed", click "Close". The payment appears in "Payment history": click "Receipt" to view it and print it or save it as a PDF.
+6. If you don’t want to renew, click "Cancel my plan" and confirm. The plan stays active until the end of the paid period, with no refund, and then the account becomes read-only. Before that date you can click "Resume".
+
+Note: Only the owner sees this section. Payment doesn’t renew automatically: repeat it before your period ends (we remind you by email 7 days and 1 day before). To avoid losing paid time when switching to a cheaper plan, switch when your period is about to end. If you pay for the same plan, the new period is added to the one you already had; if you pay during the free trial, it starts when the trial ends. If online payments aren’t enabled, write to the support email shown on the page to record your payment.
+
+### If your plan expires
+
+If your trial or paid period ends without a new payment, the account becomes read-only, but you don’t lose anything. Guide: https://for-more.eu/documentacion/cuenta-en-solo-lectura
+
+1. Check your dates in Business › Plan & billing: "Trial until" or "Paid through". During the trial, a banner at the top of the dashboard tells you how many days are left.
+2. We notify you by email, with the link to Plan & billing: 3 days and 1 day before the trial ends, 7 days and 1 day before the paid period expires, and when the account becomes read-only. The emails go to the owner.
+3. If the trial ends without payment, the account becomes read-only that same day. If a paid period ends, you have 3 grace days before it’s suspended; if you canceled your plan, it becomes read-only when the period ends, with no grace days.
+4. In read-only mode, a red banner warns you and the status is marked in red. You can view everything, but you can’t save changes or record purchases or redemptions in the scanner; automations stop and no one new can get your card.
+5. To reactivate it, click "View plan" in the red banner (or go to Business › Plan & billing) and pay for your plan. As soon as the payment is confirmed, the account works again.
+
+Note: Your customers, cards and history are kept. If support suspended the account, paying doesn’t reactivate it: write to the support email shown in Plan & billing.
+
+### Message cap and protection
+
+Limit how many promotions each customer receives, stop repeated earnings and link your privacy policy. Guide: https://for-more.eu/documentacion/comunicaciones-y-proteccion
+
+1. Go to Business › Settings and click "Messaging and protection" in the settings menu.
+2. Under "Max. marketing messages per customer / week", enter the cap (up to 21). With 0 there’s no cap.
+3. Under "Wait between earnings on the same card (s)", set how many seconds must pass before a card can earn again, and under "Max. earnings per card / day", how many times it can earn per day. With 0 there’s no limit.
+4. Under "Your privacy policy URL", paste the link to your policy. It appears at the bottom of the form where your customers get the card.
+5. Click "Save rules". The same button saves that card’s "RFM segmentation".
+
+Note: The weekly cap counts campaigns and promotional automations from the last 7 days. The wait and the daily maximum apply to what your team records at the register; API transactions don’t use them.
+
+### Connect WhatsApp Business
+
+Connect your WhatsApp Business number to send campaigns, automations and card links by WhatsApp. Guide: https://for-more.eu/documentacion/conectar-whatsapp
+
+1. First, in Meta: have a verified WhatsApp Business account, a number enabled in WhatsApp Cloud API and an approved template with a variable in the body ({{1}}). That variable holds the text of each message.
+2. In the dashboard, go to Business › Settings and click "WhatsApp" in the settings menu.
+3. Copy the "Phone number ID" (numbers only) and the "Permanent access token" from Meta. The token is stored encrypted; if you later edit other details, leave that field empty to keep it.
+4. Enter the "Template name" exactly as in Meta (lowercase letters, numbers and underscores) and the "Template language", for example es.
+5. Turn on "Integration active" and click "Verify and save". The number and token are checked with Meta: if something is wrong you’ll see the reason and nothing is saved; if everything is fine, "Verified with Meta" appears with the number’s name.
+6. To test sending, enter your own number with the country code under "Send test message to" and click "Send test". You’ll receive the template with test text.
+
+Note: Meta charges for each conversation based on its category and country, and bills you directly (including the test one). Only customers who opted in receive WhatsApp messages, and every promotion ends with a link to stop receiving them. If your plan doesn’t include WhatsApp, the button appears disabled.
+
+### Emails from your own sender
+
+Have email campaigns and automations sent from your business’s address. Guide: https://for-more.eu/documentacion/remitente-propio
+
+1. Ask whoever manages your email (Google Workspace, Microsoft 365 or your hosting) for the SMTP details: server, port, username and a password or app password.
+2. In the dashboard, go to Business › Settings and click "Email (SMTP)" in the settings menu.
+3. Fill in "SMTP server", "Port", "Security", "Username" and "Password or app password", and enter the "Sender email" and the "Sender name" your customers will see.
+4. Turn on "Use this sender" and click "Test and save". We send you a test email with those details: if it fails, you’ll see the reason and it isn’t enabled.
+
+Note: It applies to messages for your customers (email campaigns and automations). Your account notices, like payment reminders, still come from the platform. To go back to the platform’s email, turn off "Use this sender" and save; the password stays stored encrypted.
+
+### Two-step verification
+
+Protect your dashboard access by asking, in addition to your password, for a code from your phone. Guide: https://for-more.eu/documentacion/verificacion-en-dos-pasos
+
+1. Tap your name, at the bottom of the side menu, to open "Account security".
+2. Under "Two-step verification", click "Enable 2FA". If asked, enter your password and click "Confirm".
+3. Scan the QR code with an authenticator app, like Google Authenticator or 1Password, enter the 6-digit code it shows and click "Confirm". You’ll see the "Active" label.
+4. Open "View recovery codes" and store them somewhere safe, away from your phone.
+5. From now on, when you log in you’ll be asked for the "6-digit code". If you don’t have the app at hand, use one of your codes under "Or recovery code"; each one works only once.
+
+Note: It’s recommended for owners and admins. To remove it, click "Disable 2FA" on the same page.
+
+### Change or recover your password
+
+Change your password from the dashboard or create a new one if you forgot it. Guide: https://for-more.eu/documentacion/tu-contrasena
+
+1. To change it, tap your name at the bottom of the side menu. Under "Change password", enter your "Current password", the "New password" and repeat it under "Confirm". Click "Update".
+2. If you forgot it, on the login screen tap "Forgot your password?".
+3. Enter the "Email" you log in with and click "Send link".
+4. Open the link you receive by email, enter your "New password", repeat it under "Confirm password" and click "Save password".
+
+Note: The password must be at least 10 characters long, with letters and numbers. If you have two-step verification turned on, you’ll also be asked for the code when you log in.
+
+### Your customers’ data requests
+
+Give a customer a copy of their data or delete it when they ask. Guide: https://for-more.eu/documentacion/datos-de-clientes
+
+1. Go to Customers › Customers (CRM), find the customer by name, email or phone and open their profile.
+2. To give them a copy, click "Export data". A JSON file is downloaded with their details, consents, cards with their transactions, and purchases.
+3. To delete them, click "Delete personal data" and accept the warning. For security, you may be asked for your password.
+4. Their name, phone, email, birthday, tags, additional fields and notes are deleted, and their cards are revoked. Purchases and transactions are kept without data that identifies them, so your books still balance.
+
+Note: Only the owner and admins see these buttons. Deletion can’t be undone and can be done even if the account is read-only. Your customers see your "Contact email" (Business › Settings) as the place to make these requests.
+
+### Get your card
+
+Sign up in seconds from your phone, without downloading any app. Guide: https://for-more.eu/documentacion/obtener-tu-tarjeta
+
+1. Scan the store’s QR code with your phone’s camera, or open the link the business shared with you.
+2. Fill in your details. Usually your name and phone are requested; email and date of birth are optional, but your email lets you recover your card if you change phones.
+3. Check the required box to accept the program terms and the processing of your data. Promotions by WhatsApp or email are optional. If the business published its rules, read them under "View program terms".
+4. Tap "Get my card". Your card page opens, with your code, your rewards and your latest transactions.
+5. Save it to Apple Wallet or Google Wallet with the button below and show the code at the register every time you buy.
+
+Note: If you were already registered, no new card is created: we send the link to yours to the email or WhatsApp you registered. If you see "This program is not available right now", ask the business’s staff.
+
+### Save your card on iPhone
+
+Carry your card in Apple Wallet and show it at the register without looking for links. Guide: https://for-more.eu/documentacion/guardar-en-iphone
+
+1. Open your card on your iPhone: it appears when you finish signing up, or open it with the link you received by email or WhatsApp.
+2. Tap "Add to Apple Wallet".
+3. Check the pass preview and confirm to add it to your Wallet.
+4. At the register, open the pass in the Wallet app and show the code to earn or redeem. Your balance updates automatically on the pass.
+5. In the pass details there’s "View my card", which opens your page with rewards and transactions again.
+
+Note: If you don’t see the Apple Wallet button, the business doesn’t have it available yet: show the code from your card page at the register and save that page to your bookmarks or home screen.
+
+### Save your card on Android
+
+Carry your card in Google Wallet and show it at the register without looking for links. Guide: https://for-more.eu/documentacion/guardar-en-android
+
+1. Open your card on your phone: it appears when you finish signing up, or open it with the link you received by email or WhatsApp.
+2. Tap "Save to Google Wallet".
+3. Google Wallet opens: confirm to save the pass with your Google account.
+4. At the register, open the pass in Google Wallet and show the code to earn or redeem. Your balance updates automatically on the pass.
+5. In the pass details there’s "View my card", which opens your page with rewards and transactions again.
+
+Note: If you don’t see the Google Wallet button, the business doesn’t have it available yet: show the code from your card page at the register and save that page to your bookmarks or home screen.
+
+### Recover your card
+
+If you changed phones or deleted the pass, recover your card with the same balance. Guide: https://for-more.eu/documentacion/recuperar-tu-tarjeta
+
+1. Scan the store’s QR code again (or open the business’s link) and, at the bottom of the page, tap "Already have a card? Recover it".
+2. Under "Phone or email", enter the detail you signed up with and tap "Send me the link".
+3. Check your email: you’ll receive "Your cards from" followed by the business name, with a button for each card. If you didn’t register an email, the link arrives by WhatsApp.
+4. Open your card from that link and save it again to Apple Wallet or Google Wallet.
+5. If you changed your number and didn’t register an email, ask for help at the register: the staff can show you a code to open your card on your phone.
+
+Note: For security, the link is only sent to the contact you registered and the on-screen message is the same whether or not you’re registered. Don’t share your card link: it works as your access key.
+
+### Choose which messages you receive
+
+Turn WhatsApp or email messages on or off whenever you want, without losing your card. Guide: https://for-more.eu/documentacion/preferencias-de-mensajes
+
+1. Open your card page, with "View my card" in your pass details or with the link in your email.
+2. At the bottom, open "Communications and privacy".
+3. Check or uncheck "Receive promotions by WhatsApp" and "Receive promotions by email", and tap "Save preferences".
+4. To stop receiving emails instantly, tap "Unsubscribe" at the bottom of any promotional email. You’ll see "Done, you won’t receive promotions anymore".
+5. To request a copy of your data or have it deleted, write to the business at the email shown under "Communications and privacy".
+
+Note: Unsubscribing doesn’t affect your card or your balance. Notifications shown inside the pass don’t depend on these boxes: you control them from your Wallet notifications.
+
+### Activate your agency account
+
+With an agency plan you manage several businesses from a single account, each with its own dashboard. Guide: https://for-more.eu/documentacion/plan-de-agencia
+
+1. Create your account with the free trial from the website’s agencies page. That same account will be your agency’s main account and keeps whatever you do during the trial.
+2. Go to Business › Plan & billing. Below the plans for businesses are the "Agency plans": each one shows its "Included sub-accounts" (seats) and the price of each additional sub-account.
+3. Choose the cycle and the agency plan, click "Change and pay" and pay with PayPal or with a card from the "Payment summary".
+4. Once the payment is confirmed, your account becomes an agency: the "Franchise" section appears in the menu, with "Dashboard", "Sub-accounts", "Leaderboard" and "Cards".
+5. Check your seats in Franchise › Sub-accounts, under "Your plan usage": "Included seats" and "In use".
+
+Note: Only the owner pays for the plan; the owner and admins see the "Franchise" section. Each sub-account works with the business plan shown on the agencies page. The dashboard carries the platform’s brand; each card shows its business’s name, logo and colors.
+
+### Create a sub-account
+
+Add a business to your agency, with its own dashboard, customers and cards. Guide: https://for-more.eu/documentacion/crear-subcuenta
+
+1. Go to Franchise › Sub-accounts.
+2. Under "New sub-account", enter the "Business name".
+3. If the owner will have their own access, fill in "Owner name" and "Owner email". They receive an email with a link to create their password.
+4. Click "Create sub-account". The business is active, with its main branch and with your same currency and time zone.
+5. The business appears in the list with its plan and status, ready for you to go in and set it up.
+
+Note: When you use all your seats, the button is disabled. The owner buys additional sub-accounts in Plan & billing, at the price shown under "Your plan usage".
+
+### Manage a sub-account
+
+Open the dashboard of any business in your agency without asking for its password. Guide: https://for-more.eu/documentacion/entrar-a-subcuenta
+
+1. Go to Franchise › Sub-accounts and click "Enter" on the business’s row.
+2. That business’s dashboard opens. A blue banner at the top reminds you that you’re managing it from your agency.
+3. Work as you would in your own account: programs, branches, customers and settings. To give access to the owner or their cashiers, use Business › Team inside the sub-account.
+4. When you’re done, click "Back to my agency" in the blue banner.
+
+Note: Every entry and exit is recorded in your agency’s audit log and in the business’s. Only the agency’s owner and admins can enter, and only while the agency’s subscription is active.
+
+### Copy a program to your sub-accounts
+
+Design a card once in your agency and distribute it to the businesses you choose. Guide: https://for-more.eu/documentacion/copiar-plantilla
+
+1. Go to Franchise › Cards. Templates are the programs in your agency account: create one with "New template" or adjust one with "Edit template".
+2. On the template you want to distribute, open "Assign to sub-accounts".
+3. Check the businesses that will receive it and click "Assign to selected".
+4. Each business receives a draft copy with the design, rewards, tiers, rules and automations linked to the program. Rules limited to your agency’s branches apply to all of the business’s branches.
+5. To publish it, go into the sub-account (or ask the business to do it), open the program in Loyalty › Programs & cards and click "Activate".
+
+Note: It’s an independent copy: if you later change the template, the sub-accounts aren’t updated. It isn’t copied to businesses that have already reached their plan’s program limit; the notice tells you which ones. To copy a program within the same account, open it and click "Duplicate": there the rules keep their branches.
+
+### Your franchise results
+
+See the sales and customers of all your businesses together and compare them with each other. Guide: https://for-more.eu/documentacion/resultados-de-franquicia
+
+1. Go to Franchise › Dashboard: you’ll see purchases, amount sold, registered and returning customers, referrals and sub-accounts in use.
+2. Under "Period", choose "Today", "7 days", "30 days" or "12 months", or enter the dates under "From" and "To" and click "Apply". The maximum is one year.
+3. The chart shows purchases per day across all your sub-accounts. Open "How each number is calculated" to see each metric’s definition.
+4. In Franchise › Leaderboard, sort your businesses by "Purchases", "Amount" or "New customers".
+
+Note: If your businesses use different currencies, the amount is shown by currency and the leaderboard by amount is sorted within each currency.
+
+### Paying for the agency plan
+
+Your agency pays for a single plan that covers all its sub-accounts, plus any additional sub-accounts it needs. Guide: https://for-more.eu/documentacion/pagos-de-agencia
+
+1. From your agency account (not from a sub-account), go to Business › Plan & billing. That’s where the agency plans and the "Sub-accounts" usage appear.
+2. Choose the cycle and the plan and pay like any plan: with PayPal or with a card, from the "Payment summary". If you already have more sub-accounts than the plan includes, the summary adds the additional ones at their monthly price for each month of the cycle.
+3. To create more sub-accounts before your period ends, enter how many you want under "Additional sub-accounts" and click "Buy sub-accounts". You pay for each remaining month of your period (a started month counts in full) and the limit goes up as soon as the payment is confirmed.
+4. Sub-accounts aren’t paid for separately: inside each one, Plan & billing says it’s covered by your agency’s subscription.
+5. If the agency plan expires, the agency and all its sub-accounts become read-only (sub-accounts with the status "Suspended by the agency") and you can’t go in to manage them until you pay.
+
+Note: What you charge each business is up to you and them; the platform only charges for the agency plan and its additional sub-accounts. Additional ones you don’t use don’t carry over to the next period.
+
+## Frequently asked questions
+
+### Do my customers need to install anything on their phone?
+
+No. The card is saved in Apple Wallet (iPhone) or Google Wallet (Android), which come with the phone or can be downloaded for free. Anyone who doesn’t use Wallet can open their card from a link in the browser.
+
+### Do I need to be tech-savvy?
+
+No. You create the card with a step-by-step wizard, print or share the sign-up QR and your team adds stamps from the phone’s browser.
+
+### Is there a cap on signed-up customers?
+
+It depends on the plan. Basic: up to 1,000 customers; Pro: unlimited customers; Enterprise: unlimited customers.
+
+### What does the trial period include?
+
+You have 14 days to use the platform with the plan you choose, without giving any credit card details. Before it ends, you arrange payment with our team if you want to continue.
+
+### What if the trial ends and I don’t pay?
+
+The account goes into read-only mode: you can log in and see your data, but you can’t add stamps, redeem or sign up new customers until you activate a plan. Your data is kept.
+
+### Can I tweak the card once it’s in use?
+
+Yes. When you change colors, logo, images or text, the passes your customers already saved are updated in their Wallet; it may take a few minutes.
+
+### Do I get my money back if I’m not convinced?
+
+Since the 14-day trial is free and requires no card, you can evaluate everything before paying. The refund conditions are in our policy.
+
+### What payment methods do you accept and in what currency do you charge?
+
+Prices are in US dollars (USD). Payment is arranged with our support team through the methods we agree on with you, and we record it in your account. The platform doesn’t store bank card details.
+
+### Can I use it outside Honduras?
+
+We operate from Honduras and the platform is available in Spanish and English. You can set your business’s country, currency and time zone. Apple Wallet and Google Wallet work in many countries, but not all; anyone who can’t save it uses their card’s web link.
+
+### Does the card notify customers when they’re near the store?
+
+We save your branches’ location in the pass. On iPhone, Apple Wallet may suggest the card on the lock screen when the customer is nearby, but it’s not a guaranteed notification. Android doesn’t show that notice.
+
+### How much does it cost to send messages?
+
+Notices through the Wallet pass have no per-message cost, but Google shows at most 3 per pass every 24 hours. WhatsApp messages are sent with your WhatsApp Business account and Meta charges for them at its rates.
+
+### Does it work with my point of sale?
+
+Yes, through our REST API and webhooks: your system can add stamps or points and receive notifications for each transaction. We don’t have ready-made connectors for specific POS brands; your provider or developer builds the integration.
+
+### Who owns my customers’ information?
+
+You do. We only use it to run your program. You can export it to CSV or Excel and handle your customers’ access or anonymization requests from the dashboard.
+
+### How do I choose between stamps, points and the other types?
+
+If your customers buy often and spend about the same each time, stamps. If the ticket varies, points or cashback. For customers who pay to belong, membership. To attract new customers, a coupon or gift card.
+
+### Can I have more than one program?
+
+Yes, depending on the plan. Basic: 1 active card; Pro: 3 active cards; Enterprise: 10 active cards.
+
+### Are there options for agencies or franchises?
+
+Yes. Agencies and franchises manage several sub-accounts from a single dashboard.
+

@@ -1,0 +1,119 @@
+# For-More
+
+> Grow your business with digital loyalty cards for Apple Wallet and Google Wallet. Reward customers with stamps, points, cashback and memberships.
+
+For-More is an online platform (SaaS) for businesses to create and manage loyalty programs with digital cards that their customers save in Apple Wallet (iPhone) or Google Wallet (Android), without installing an app; those who do not use Wallet open their card from a link in the browser. The business designs the card with its logo and colors, its customers sign up by scanning a QR code and the team adds or redeems from a phone browser. It operates from Honduras and the platform is available in Spanish and English; each business sets its country, currency and time zone.
+
+## Product
+
+- [Home](https://for-more.eu): what For-More is, how it works, card types, features and pricing.
+- [How it works](https://for-more.eu#como): the business creates the card, the customer saves it in their Wallet with one scan and the team stamps it on every purchase.
+- [Card types](https://for-more.eu#tipos): eight types, each for a different goal.
+- [Features](https://for-more.eu#funciones): pass messages, branch locations, automations, automatic gifts, web scanner for checkout, customers and RFM segments, referrals, API and webhooks.
+- [Frequently asked questions](https://for-more.eu#preguntas)
+
+## Card types
+
+- Stamp card: one stamp per purchase or visit; when the card is complete the customer earns their reward. For frequent purchases with a similar ticket (coffee shops, barbershops, bakeries).
+- Points card: points based on what the customer spends, redeemable for rewards of different value. Rewards those who spend more.
+- Cashback: a percentage of each purchase comes back as promotional balance for the next visit (not withdrawable as cash).
+- Discount card: instant discount at checkout that moves up a tier as the customer buys more.
+- Coupon: single-use offer to attract new customers or win back those who have not come in for a while.
+- Gift card: balance to give on special dates; whoever receives it arrives at the business as a new customer.
+- VIP membership: membership with tiers and benefits for customers who belong to a club (gyms, studios, subscription services).
+- Subscription / visit pack: prepaid sessions; each visit uses one and the customer sees how many they have left (spas, therapies, classes).
+
+## Plans and pricing
+
+Monthly prices in USD. 14-day free trial with no credit card. Paying every 3 months gives a 10 % discount; paying for the year you pay 10 months. Details in [Pricing](https://for-more.eu#precios).
+
+- Basic: $9.90 per month. 1 active card · 1 branch · 3 team users · Up to 1,000 customers · CSV/Excel export.
+- Pro: $29.90 per month. 3 active cards · 3 branches · 10 team users · Unlimited customers · RFM segments · Campaigns · Automations · Referral program · WhatsApp · CSV/Excel export.
+- Enterprise: $69.90 per month. 10 active cards · 10 branches · 50 team users · Unlimited customers · RFM segments · Campaigns · Automations · Referral program · WhatsApp · API & webhooks · CSV/Excel export.
+
+## Agencies and franchises
+
+- [Plans for agencies](https://for-more.eu/agencias): an agency or franchise manages several business sub-accounts from a single panel; each sub-account has its own panel, cards, customers, branches and team. Cards carry the brand of each business; the panel carries the For-More brand (it is not white-label).
+
+## Developers
+
+- [API documentation](https://for-more.eu/docs/api): REST API v1 for customers, cards, purchases, redemptions and webhooks. API keys are created in the business panel (depending on the plan).
+- [OpenAPI specification](https://for-more.eu/docs/openapi.json): the API openapi.json file.
+
+## Guides
+
+- [Messages on the pass](https://for-more.eu/documentacion/mensajes): Send a notice to the people who saved your card in Apple Wallet or Google Wallet.
+- [Pass location](https://for-more.eu/documentacion/ubicacion): Record where your locations are so the pass carries those coordinates.
+- [Automations](https://for-more.eu/documentacion/automatizaciones): Set up once the messages or bonuses that go out on their own when something happens with a customer.
+- [Automatic gifts](https://for-more.eu/documentacion/regalos): Credit stamps, points or credit without anyone on the team having to do it.
+- [Web scanner for your team](https://for-more.eu/documentacion/escaner): The register screen opens in the browser on a phone or computer. There’s nothing to install.
+- [Customers and RFM segments](https://for-more.eu/documentacion/crm): Everyone who gets your card is added to your customer base, with their history.
+- [Referral program](https://for-more.eu/documentacion/referidos): Your customers invite others with their own link and both get a reward.
+- [API and webhooks](https://for-more.eu/documentacion/api): Connect your POS system, your online store or another tool.
+- [Set up your business](https://for-more.eu/documentacion/configura-tu-negocio): Get your account’s name, brand, country, currency and time zone ready.
+- [Get to know your dashboard](https://for-more.eu/documentacion/conoce-el-panel): The Dashboard sums up on one screen how your loyalty program is doing.
+- [Your first day](https://for-more.eu/documentacion/tu-primer-dia): A short checklist to have everything working before your first customer arrives.
+- [Get your first customers](https://for-more.eu/documentacion/primeros-clientes): Practical ideas so your customers get the card from the very first week.
+- [Create your card on the website](https://for-more.eu/documentacion/crear-tu-tarjeta): Build your first card in a few minutes and open your account at the same time.
+- [Add another card from the dashboard](https://for-more.eu/documentacion/nuevo-programa): Create a new program once you have an account, for example one with stamps and another with a coupon.
+- [Choose the card type](https://for-more.eu/documentacion/elegir-el-tipo): Each type has its own rules. Choose based on what you want your customer to do.
+- [Program rules](https://for-more.eu/documentacion/reglas-del-programa): Adjust how much your customer earns with each purchase, when it expires and what terms they read before signing up.
+- [Additional rules and happy hours](https://for-more.eu/documentacion/horas-felices): Give more stamps, points or credit on certain days, times, branches or dates.
+- [Details you ask the customer for](https://for-more.eu/documentacion/formulario-de-inscripcion): Decide what your customer fills in to get the card.
+- [Design your card](https://for-more.eu/documentacion/diseno-de-la-tarjeta): Give your Wallet pass your brand’s colors, images and text.
+- [Rewards](https://for-more.eu/documentacion/recompensas): Define what your customer can redeem with their stamps or points.
+- [Activate and share your card](https://for-more.eu/documentacion/activar-y-compartir): Publish the program and bring your customers to the sign-up page.
+- [Stamp card](https://for-more.eu/documentacion/tarjeta-de-sellos): Best when your customers come back often for something similar, like a coffee or a haircut: each purchase or visit adds a stamp and, when the card is full, they earn their reward.
+- [Points card](https://for-more.eu/documentacion/tarjeta-de-puntos): Best when the amount of each purchase varies a lot and you want to reward those who spend more, with a catalog of rewards of different values.
+- [Cashback](https://for-more.eu/documentacion/tarjeta-de-cashback): Best when you want to give back a percentage of each purchase as credit for the next visit, without managing a rewards catalog.
+- [Discount card](https://for-more.eu/documentacion/tarjeta-de-descuento): Best when you prefer an immediate benefit: the customer gets a percentage discount on every purchase, which can grow with their tier.
+- [Coupon](https://for-more.eu/documentacion/tarjeta-cupon): Best for attracting new customers with a single-use offer that’s saved in their Wallet.
+- [Gift card](https://for-more.eu/documentacion/tarjeta-de-regalo): Best for selling a prepaid balance that the customer spends or gives away at your business, with top-ups if you allow them.
+- [VIP membership](https://for-more.eu/documentacion/tarjeta-membresia-vip): Best for gyms, studios or clubs that charge per period and include a certain number of classes or services, with benefits that improve by tier.
+- [Subscription / visit pack](https://for-more.eu/documentacion/tarjeta-paquete-de-visitas): Best when you sell sessions in advance, like 10 washes or 8 classes, and want to keep track of how many the customer has left.
+- [VIP tiers](https://for-more.eu/documentacion/tarjeta-niveles-vip): Reward your best customers with tiers like Bronze, Silver or Gold that are earned with their total spending in the program.
+- [Fidelia Business mobile app](https://for-more.eu/documentacion/app-de-escaneo): With the "Fidelia Business" app your team works from the phone: the register, customers, the dashboard and more, each person with the permissions you give them.
+- [Redeem a reward](https://for-more.eu/documentacion/canjear-recompensa): Give a reward from the catalog and deduct its cost from the customer’s card.
+- [Reverse a transaction](https://for-more.eu/documentacion/revertir-movimiento): Correct a purchase, stamp or redemption recorded by mistake without deleting the history.
+- [View a customer’s QR](https://for-more.eu/documentacion/qr-del-cliente): Show the QR of a customer’s card on screen when they don’t have their pass with them.
+- [Register a customer at the register](https://for-more.eu/documentacion/registrar-en-caja): Sign up a customer at the counter and give them their card on the spot.
+- [Team and permissions](https://for-more.eu/documentacion/equipo-y-permisos): Give each person on your team access with the role and branches that fit them.
+- [AI Assistant](https://for-more.eu/documentacion/asistente-ia): Ask how to do something in the dashboard or for ideas for your program, from the dashboard or from the app.
+- [WhatsApp and email campaigns](https://for-more.eu/documentacion/campanas-whatsapp): Send a promotion by WhatsApp or email to the customers who agreed to receive it.
+- [Promo coupons](https://for-more.eu/documentacion/cupones): Create discount codes with a validity period and a usage limit, and validate them at the register.
+- [Transactions and reports](https://for-more.eu/documentacion/movimientos-y-reportes): See how your program is doing and look up every transaction recorded at the register.
+- [Pay for or change your plan](https://for-more.eu/documentacion/plan-y-pagos): Choose your plan and how often to pay for it, pay online with PayPal or with a debit or credit card, print your receipts or cancel the plan.
+- [If your plan expires](https://for-more.eu/documentacion/cuenta-en-solo-lectura): If your trial or paid period ends without a new payment, the account becomes read-only, but you don’t lose anything.
+- [Message cap and protection](https://for-more.eu/documentacion/comunicaciones-y-proteccion): Limit how many promotions each customer receives, stop repeated earnings and link your privacy policy.
+- [Connect WhatsApp Business](https://for-more.eu/documentacion/conectar-whatsapp): Connect your WhatsApp Business number to send campaigns, automations and card links by WhatsApp.
+- [Emails from your own sender](https://for-more.eu/documentacion/remitente-propio): Have email campaigns and automations sent from your business’s address.
+- [Two-step verification](https://for-more.eu/documentacion/verificacion-en-dos-pasos): Protect your dashboard access by asking, in addition to your password, for a code from your phone.
+- [Change or recover your password](https://for-more.eu/documentacion/tu-contrasena): Change your password from the dashboard or create a new one if you forgot it.
+- [Your customers’ data requests](https://for-more.eu/documentacion/datos-de-clientes): Give a customer a copy of their data or delete it when they ask.
+- [Get your card](https://for-more.eu/documentacion/obtener-tu-tarjeta): Sign up in seconds from your phone, without downloading any app.
+- [Save your card on iPhone](https://for-more.eu/documentacion/guardar-en-iphone): Carry your card in Apple Wallet and show it at the register without looking for links.
+- [Save your card on Android](https://for-more.eu/documentacion/guardar-en-android): Carry your card in Google Wallet and show it at the register without looking for links.
+- [Recover your card](https://for-more.eu/documentacion/recuperar-tu-tarjeta): If you changed phones or deleted the pass, recover your card with the same balance.
+- [Choose which messages you receive](https://for-more.eu/documentacion/preferencias-de-mensajes): Turn WhatsApp or email messages on or off whenever you want, without losing your card.
+- [Activate your agency account](https://for-more.eu/documentacion/plan-de-agencia): With an agency plan you manage several businesses from a single account, each with its own dashboard.
+- [Create a sub-account](https://for-more.eu/documentacion/crear-subcuenta): Add a business to your agency, with its own dashboard, customers and cards.
+- [Manage a sub-account](https://for-more.eu/documentacion/entrar-a-subcuenta): Open the dashboard of any business in your agency without asking for its password.
+- [Copy a program to your sub-accounts](https://for-more.eu/documentacion/copiar-plantilla): Design a card once in your agency and distribute it to the businesses you choose.
+- [Your franchise results](https://for-more.eu/documentacion/resultados-de-franquicia): See the sales and customers of all your businesses together and compare them with each other.
+- [Paying for the agency plan](https://for-more.eu/documentacion/pagos-de-agencia): Your agency pays for a single plan that covers all its sub-accounts, plus any additional sub-accounts it needs.
+
+## Legal
+
+- [Terms and conditions](https://for-more.eu/legal/terminos)
+- [Privacy policy](https://for-more.eu/legal/privacidad)
+- [Cookie policy](https://for-more.eu/legal/cookies)
+- [Refund policy](https://for-more.eu/legal/reembolsos)
+
+## Contact
+
+- Support: [support@for-more.eu](mailto:support@for-more.eu)
+- Create a trial account: [https://for-more.eu#crear](https://for-more.eu#crear)
+
+## Optional
+
+- [Full description](https://for-more.eu/llms-full.txt): features in detail, step-by-step guides and answers to frequently asked questions.
