@@ -1,0 +1,37 @@
+# Servir Fidelia sin "/public" en la URL (http://localhost:8081/fidelia/...). Mismo esquema que los demás proyectos de htdocs.
+Options -Indexes
+
+# Sin barra final automática: rutas como /app/assistant coinciden con carpetas del proyecto (app/Assistant; en Windows
+# sin distinguir mayúsculas) y Apache respondía 301 a /app/assistant/, con lo que un POST perdía sus datos.
+<IfModule mod_dir.c>
+    DirectorySlash Off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # BASE = carpeta del proyecto bajo htdocs (p.ej. /fidelia)
+    RewriteCond %{REQUEST_URI}::$0 ^(/.+)/(.*)::\2$
+    RewriteRule .* - [E=BASE:%1]
+
+    # Encabezado Authorization para la API (Bearer) y el servicio web de Apple Wallet
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Seguridad: nunca ejecutar scripts que estén en public/ ni servir archivos ocultos (.env, .git...).
+    # El único PHP que corre es index.php.
+    # Excepción: los metadatos OAuth del servidor MCP (/.well-known/oauth-*, RFC 8615) y el índice de la Skill
+    # (/.well-known/skills/…, `npx skills add`) los responde Laravel.
+    RewriteCond %{REQUEST_URI} !/\.well-known/(oauth-(authorization-server|protected-resource)(/api/mcp)?|skills/[A-Za-z0-9/_.-]+)$
+    RewriteRule (^|/)\. - [F]
+    RewriteCond $1 !^index\.php$
+    RewriteRule ^(.*\.(php\d?|phtml|phar|pl|py|cgi|sh|asp|aspx|jsp))$ - [F,NC]
+
+    # Archivos estáticos que existen en public/ (css, js, imágenes, documentación OpenAPI, storage)
+    RewriteCond %{DOCUMENT_ROOT}%{ENV:BASE}/public/$0 -f
+    RewriteRule .* public/$0 [END]
+
+    # Todo lo demás (incluye .env, vendor, storage...) pasa por Laravel
+    RewriteCond %{REQUEST_URI} !/index\.php$
+    RewriteRule ^ index.php [END]
+</IfModule>
