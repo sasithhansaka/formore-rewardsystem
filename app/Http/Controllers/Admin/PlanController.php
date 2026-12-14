@@ -84,7 +84,7 @@ class PlanController extends Controller
             'trial_days' => ['required', 'integer', 'min:0', 'max:90'],
             'limits' => ['array'], 'limits.*' => ['nullable', 'integer', 'min:0'],
             'extra_subaccount_price' => ['nullable', 'numeric', 'min:0'],
-            'features' => ['nullable', 'array'], 'features.*' => [Rule::in(array_keys(SubscriptionPlan::FEATURES))],
+            'features' => ['nullable', 'array'], 'features.*' => [Rule::in(array_keys(SubscriptionPlan::features()))],
             'is_active' => ['boolean'],
             'sort' => ['nullable', 'integer'],
         ]);
@@ -96,7 +96,8 @@ class PlanController extends Controller
                 'extra_subaccount_price' => isset($data['extra_subaccount_price']) ? (int) round($data['extra_subaccount_price'] * 100) : null,
             ]);
         unset($data['extra_subaccount_price']);
-        $data['features'] = array_values($data['features'] ?? []);
+        // Las funciones de un módulo apagado no salen en el formulario: el plan las conserva para cuando se vuelva a encender.
+        $data['features'] = array_values(array_unique([...$data['features'] ?? [], ...array_diff($plan?->features ?? [], array_keys(SubscriptionPlan::features()))]));
 
         return $data;
     }

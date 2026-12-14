@@ -36,7 +36,7 @@ class PlanLimits
     public function assertFeature(Tenant $tenant, string $feature): void
     {
         if (! $tenant->hasFeature($feature)) {
-            throw new LoyaltyException(__('Your plan does not include: :feature.', ['feature' => __(SubscriptionPlan::FEATURES[$feature] ?? $feature)]), 'plan_feature_missing', 403);
+            throw new LoyaltyException(__('Your plan does not include: :feature.', ['feature' => __(SubscriptionPlan::features()[$feature] ?? $feature)]), 'plan_feature_missing', 403);
         }
     }
 }

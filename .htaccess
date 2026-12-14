@@ -5,6 +5,11 @@ Options -Indexes
 # sin distinguir mayúsculas) y Apache respondía 301 a /app/assistant/, con lo que un POST perdía sus datos.
 <IfModule mod_dir.c>
     DirectorySlash Off
+    # Salvo la carpeta del proyecto (la que tiene artisan): /fidelia sin barra no llega a mod_rewrite y daba 403
+    # en todos los enlaces a route('landing'); así Apache la redirige a /fidelia/.
+    <If "-d %{REQUEST_FILENAME} && -f '%{REQUEST_FILENAME}/artisan'">
+        DirectorySlash On
+    </If>
 </IfModule>
 
 <IfModule mod_rewrite.c>
