@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\App;
 
 use App\Billing\PlanLimits;
+use App\Crm\CustomerImport;
 use App\Crm\CustomerService;
 use App\Http\Controllers\Controller;
 use App\Loyalty\LoyaltyService;
@@ -20,11 +21,42 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use OpenSpout\Common\Entity\Cell;
+use OpenSpout\Common\Entity\Cell\StringCell;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Writer\XLSX\Writer as XlsxWriter;
 
 class CustomerController extends Controller
 {
+    public function importForm()
+    {
+        return view('app.customers.import', [
+            'programs' => LoyaltyProgram::where('status', 'active')->orderBy('name')->pluck('name', 'id'),
+            'result' => session('import'),
+        ]);
+    }
+
+    /** Clientes desde un CSV o Excel: sin duplicar teléfono ni correo y, si se elige un programa, con su tarjeta. */
+    public function import(Request $request, CustomerImport $import)
+    {
+        $data = $request->validate([
+            'file' => ['required', 'file', 'max:2048', 'mimes:csv,txt,xlsx'],
+            'loyalty_program_id' => ['nullable', 'integer'],
+            'consent' => ['boolean'],
+        ], [], ['file' => __('file')]);
+        $program = isset($data['loyalty_program_id']) ? LoyaltyProgram::where('status', 'active')->findOrFail($data['loyalty_program_id']) : null;
+        $file = $request->file('file');
+
+        try {
+            $result = $import->run(tenant(), $file->getRealPath(), strtolower($file->getClientOriginalExtension()) === 'xlsx' ? 'xlsx' : 'csv',
+                $program, $request->boolean('consent'), Str::limit($file->getClientOriginalName(), 57, ''), $request->user()->id);
+        } catch (\OpenSpout\Common\Exception\OpenSpoutException) {
+            return back()->with('error', __('The file couldn’t be read. Save it as CSV or Excel (.xlsx) and try again.'));
+        }
+
+        return redirect()->route('app.customers.import')->with('import', $result);
+    }
+
     public function index(Request $request)
     {
         // Las tarjetas alimentan el botón «QR» de cada fila (el código que se escanea en caja).
@@ -63,8 +95,10 @@ class CustomerController extends Controller
             if ($format === 'xlsx') {
                 $writer = new XlsxWriter;
                 $writer->openToFile('php://output');
-                $writer->addRow(Row::fromValues($headers));
-                $query->chunk(500, fn ($chunk) => $chunk->each(fn ($c) => $writer->addRow(Row::fromValues($row($c)))));
+                // El texto va siempre como texto: OpenSpout escribiría como fórmula un nombre que empieza con =.
+                $cells = fn (array $values) => new Row(array_map(fn ($v) => is_string($v) ? new StringCell($v, null) : Cell::fromValue($v), $values));
+                $writer->addRow($cells($headers));
+                $query->chunk(500, fn ($chunk) => $chunk->each(fn ($c) => $writer->addRow($cells($row($c)))));
                 $writer->close();
 
                 return;

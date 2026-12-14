@@ -115,6 +115,7 @@ class ScannerController extends Controller
             'engine' => $card->engine(),
             'branch' => $this->currentBranch($request),
             'rewards' => $card->engine()->usesRewards() ? $card->program->rewards->where('is_active', true) : collect(),
+            'prizes' => \App\Marketing\PrizeGames::unused($card),
             'transactions' => $card->transactions()->with(['user:id,name', 'branch:id,name', 'reversal:id,reverses_transaction_id'])->latest('id')->limit(10)->get(),
             'reference' => (string) Str::uuid(),
         ]);

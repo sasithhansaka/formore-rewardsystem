@@ -16,11 +16,11 @@ class Campaign extends Model
 
     protected $attributes = ['status' => 'draft', 'holdout_percent' => 0, 'attribution_days' => 14];
 
-    protected $fillable = ['name', 'channel', 'audience', 'subject', 'message', 'whatsapp_template', 'holdout_percent', 'attribution_days', 'scheduled_at'];
+    protected $fillable = ['name', 'channel', 'audience', 'subject', 'message', 'gift_amount', 'whatsapp_template', 'holdout_percent', 'attribution_days', 'scheduled_at'];
 
     protected function casts(): array
     {
-        return ['audience' => 'array', 'scheduled_at' => 'datetime', 'sent_at' => 'datetime'];
+        return ['gift_amount' => 'integer', 'audience' => 'array', 'scheduled_at' => 'datetime', 'sent_at' => 'datetime'];
     }
 
     public function recipients(): HasMany

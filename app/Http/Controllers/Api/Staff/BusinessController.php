@@ -207,6 +207,7 @@ class BusinessController extends Controller
             'id' => $c->id, 'name' => $c->name, 'channel' => __(Campaign::CHANNELS[$c->channel] ?? $c->channel), 'status' => $c->status,
             'status_label' => __(Campaign::STATUSES[$c->status] ?? $c->status), 'sent' => (int) $c->sent_count,
             'scheduled_at' => $c->scheduled_at?->toIso8601String(), 'sent_at' => $c->sent_at?->toIso8601String(),
+            'gift' => $c->gift_amount ? '+'.number_format($c->gift_amount) : null, // regalo en la tarjeta de cada destinatario
             'web_path' => 'app/campaigns/'.$c->id,
         ]);
     }

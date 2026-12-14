@@ -3,9 +3,14 @@
 namespace App\Marketing;
 
 use App\Jobs\SendCampaignChunk;
+use App\Loyalty\LoyaltyException;
+use App\Loyalty\LoyaltyService;
+use App\Loyalty\OperationContext;
 use App\Models\Campaign;
 use App\Models\CampaignRecipient;
 use App\Models\Customer;
+use App\Models\LoyaltyCard;
+use App\Models\LoyaltyTransaction;
 use App\Models\Purchase;
 use App\Tenancy\TenantContext;
 use Illuminate\Database\Eloquent\Builder;
@@ -18,7 +23,7 @@ class CampaignService
 {
     public const MIN_CONTROL_SIZE = 30;
 
-    public function __construct(private MessageSender $sender) {}
+    public function __construct(private MessageSender $sender, private LoyaltyService $loyalty) {}
 
     public function audience(array $audience, string $channel): Builder
     {
@@ -76,6 +81,7 @@ class CampaignService
             if (CampaignRecipient::whereKey($recipient->id)->where('status', 'pending')->update(['status' => 'sending']) === 0) {
                 continue;
             }
+            $this->gift($campaign, $recipient->customer_id);
             $result = $this->sender->send($recipient->customer, $campaign->channel, $campaign->subject, $campaign->message, null, marketing: true);
             $recipient->forceFill([
                 'status' => match ($result['status']) {
@@ -90,6 +96,30 @@ class CampaignService
         if (! CampaignRecipient::where('campaign_id', $campaign->id)->whereIn('status', ['pending', 'sending'])->exists()) {
             $campaign->forceFill(['status' => 'sent', 'sent_at' => $campaign->sent_at ?? now()])->save();
         }
+    }
+
+    /**
+     * Regalo de la campaña en la tarjeta del programa de la audiencia, antes del mensaje (así el pase ya muestra el saldo nuevo).
+     * Idempotente por referencia: reintentar el lote no lo duplica. Si no hay tarjeta activa, no hay regalo.
+     */
+    private function gift(Campaign $campaign, int $customerId): void
+    {
+        $card = $campaign->gift_amount ? LoyaltyCard::with('program')->where('loyalty_program_id', $campaign->audience['loyalty_program_id'] ?? 0)
+            ->where('customer_id', $customerId)->where('status', 'active')->first() : null;
+        if (! $card) {
+            return;
+        }
+        try {
+            $this->loyalty->bonus($card, $campaign->gift_amount, OperationContext::system("campaign:{$campaign->id}:{$customerId}"), $campaign->name);
+        } catch (LoyaltyException $e) {
+            report($e); // una tarjeta con problema no detiene el envío al resto
+        }
+    }
+
+    /** Destinatarios que ya recibieron el regalo. */
+    public function gifted(Campaign $campaign): int
+    {
+        return $campaign->gift_amount ? LoyaltyTransaction::where('reference', 'like', "campaign:{$campaign->id}:%")->count() : 0;
     }
 
     /** Medición: destinatarios vs. grupo de control en la ventana de atribución, y antes vs. después. */

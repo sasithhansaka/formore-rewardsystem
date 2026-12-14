@@ -15,6 +15,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use OpenSpout\Common\Entity\Cell;
+use OpenSpout\Common\Entity\Cell\StringCell;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Writer\XLSX\Writer as XlsxWriter;
 
@@ -54,8 +56,10 @@ class TransactionController extends Controller
             if ($format === 'xlsx') {
                 $writer = new XlsxWriter;
                 $writer->openToFile('php://output');
-                $writer->addRow(Row::fromValues($headers));
-                $query->chunk(500, fn ($chunk) => $chunk->each(fn ($tx) => $writer->addRow(Row::fromValues($row($tx)))));
+                // El texto va siempre como texto: OpenSpout escribiría como fórmula un nombre que empieza con =.
+                $cells = fn (array $values) => new Row(array_map(fn ($v) => is_string($v) ? new StringCell($v, null) : Cell::fromValue($v), $values));
+                $writer->addRow($cells($headers));
+                $query->chunk(500, fn ($chunk) => $chunk->each(fn ($tx) => $writer->addRow($cells($row($tx)))));
                 $writer->close();
 
                 return;
