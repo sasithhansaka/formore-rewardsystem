@@ -16,9 +16,9 @@ class Updater
 {
     public const MANIFEST = 'fidelia-update.json';
 
-    /** Lo único que una actualización puede escribir o borrar (nunca .env, storage/ ni las cachés de bootstrap/). */
+    /** Lo único que una actualización puede escribir o borrar (nunca .env, storage/, las cachés de bootstrap/ ni los módulos). */
     private const ALLOWED = ['app/', 'config/', 'database/', 'install/', 'lang/', 'public/', 'resources/', 'routes/', 'vendor/',
-        'bootstrap/app.php', 'bootstrap/providers.php', 'VERSION', 'artisan', 'index.php', '.htaccess', '.env.example',
+        'bootstrap/app.php', 'bootstrap/providers.php', 'Modules/README.md', 'VERSION', 'artisan', 'index.php', '.htaccess', '.env.example',
         'composer.json', 'composer.lock', 'package.json', 'package-lock.json', 'vite.config.js', '.editorconfig', '.gitattributes', '.gitignore'];
 
     private const BLOCKED = ['public/storage/', 'public/hot'];
@@ -121,7 +121,8 @@ class Updater
     {
         return $path !== '' && ! preg_match('#(^|/)\.\.(/|$)|^[a-zA-Z]:|\x00#', $path)
             && collect(self::ALLOWED)->contains(fn ($p) => str_ends_with($p, '/') ? str_starts_with($path, $p) : $path === $p)
-            && ! collect(self::BLOCKED)->contains(fn ($p) => str_starts_with($path, $p));
+            && ! collect(self::BLOCKED)->contains(fn ($p) => str_starts_with($path, $p))
+            && ! preg_match('#^database/[^/]*\.sqlite#i', $path); // una base SQLite es del sitio: nunca se escribe ni se borra
     }
 
     /** Ruta relativa a la raíz, normalizada; rechaza rutas absolutas, «..» y lo que no está permitido. */

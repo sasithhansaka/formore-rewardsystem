@@ -84,7 +84,7 @@ class Marketing
             }
         }
         $features = array_diff($plan->features ?? [], $previous?->features ?? []);
-        foreach (SubscriptionPlan::FEATURES as $key => $label) {
+        foreach (SubscriptionPlan::features() as $key => $label) {
             if (in_array($key, $features, true)) {
                 $items[] = __($label);
             }

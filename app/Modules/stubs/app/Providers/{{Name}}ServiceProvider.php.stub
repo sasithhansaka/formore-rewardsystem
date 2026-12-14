@@ -1,0 +1,23 @@
+<?php
+
+namespace Modules\{{Name}}\Providers;
+
+use Illuminate\Support\ServiceProvider;
+
+/**
+ * Listed in "providers" in module.json, so Fidelia registers it while the module is on.
+ * Fidelia already loads routes/web.php, resources/views ({{alias}}::), lang/*.json and database/migrations:
+ * use this class for the rest (bindings, events, scheduled tasks, Blade components…).
+ */
+class {{Name}}ServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        //
+    }
+
+    public function boot(): void
+    {
+        //
+    }
+}

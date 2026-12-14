@@ -1,0 +1,14 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Modules\{{Name}}\Http\Controllers\{{Name}}Controller;
+
+// Loaded by Fidelia inside the "web" middleware group while the module is on.
+
+// Business panel: the same middleware as Fidelia's /app pages; the permission decides who can open it.
+Route::middleware(['auth', 'tenant', 'subscribed', 'can:dashboard.view'])->prefix('app/{{alias}}')->name('{{alias}}.')->group(function () {
+    Route::get('/', [{{Name}}Controller::class, 'index'])->name('index');
+});
+
+// Superadmin page: Route::middleware(['auth', 'superadmin'])->prefix('admin/{{alias}}')->name('{{alias}}.admin.')->group(…),
+// with a "menu" item in module.json whose "panel" is "admin".

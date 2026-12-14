@@ -1,0 +1,12 @@
+{
+    "name": "{{Name}}",
+    "title": {"en": "{{Name}}", "es": "{{Name}}"},
+    "description": {"en": "What this module adds to Fidelia.", "es": "Lo que este módulo agrega a Fidelia."},
+    "version": "1.0.0",
+    "requires": "{{version}}",
+    "author": "",
+    "providers": ["Modules\\{{Name}}\\Providers\\{{Name}}ServiceProvider"],
+    "menu": [
+        {"panel": "merchant", "section": "Modules", "label": "{{Name}}", "route": "{{alias}}.index", "icon": "puzzle", "ability": "dashboard.view", "active": "{{alias}}.*"}
+    ]
+}

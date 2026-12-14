@@ -3,7 +3,8 @@
         <div class="mb-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">{{ __('This card is :status.', ['status' => mb_strtolower(__($card->expires_at?->isPast() ? \App\Models\LoyaltyCard::STATUSES['expired'] : $card->statusLabel()))]) }}</div>
     @endunless
 
-    <x-ui.pass-preview :program="$program" :card="$card" />
+    {{-- data-card-live: prize-game.js los vuelve a pedir tras jugar, para ver al instante los sellos o puntos ganados. --}}
+    <div data-card-live="pass"><x-ui.pass-preview :program="$program" :card="$card" /></div>
 
     @if ($card->isUsable())
         <div class="mt-5 grid gap-3">
@@ -23,8 +24,62 @@
         </div>
     @endif
 
+    @if ($game)
+        {{-- Juego de premios (Marketing › Juegos de premios): el servidor decide el premio; prize-game.js lo anima. Sin JS,
+             el botón envía el formulario y el resultado llega como aviso. --}}
+        <section class="mt-6 rounded-3xl bg-white p-5 text-center shadow-sm ring-1 ring-slate-200" data-prize-game="{{ $game['style'] }}"
+                 data-text-error="{{ __('We could not play right now. Reload the page and try again.') }}">
+            @if ($game['pending'])
+                <p class="text-xs font-semibold uppercase tracking-wide" style="color: var(--tenant)">{{ $game['name'] }}</p>
+                <h2 class="mt-1 text-lg font-semibold text-slate-900">{{ $game['style'] === 'wheel' ? __('Spin the wheel!') : __('Scratch and win!') }}</h2>
+                <p class="mt-1 text-sm text-slate-600">{{ __('Your visit earned you a chance to win a prize.') }}</p>
+                @if ($game['style'] === 'wheel')
+                    @php $count = count($game['slices']); $seg = 360 / $count; @endphp
+                    <div class="relative mx-auto mt-5 size-64">
+                        <span class="absolute -top-1 left-1/2 z-10 -translate-x-1/2 border-x-[12px] border-t-[20px] border-x-transparent" style="border-top-color: var(--tenant)" aria-hidden="true"></span>
+                        <div data-wheel class="relative size-full rounded-full shadow-md" style="border: 6px solid var(--tenant); background: conic-gradient({{ collect($game['slices'])->keys()->map(fn ($i) => ($i % 2 ? '#fff' : 'color-mix(in srgb, var(--tenant) 22%, #fff)').' '.($i * $seg).'deg '.(($i + 1) * $seg).'deg')->join(', ') }})">
+                            @foreach ($game['slices'] as $i => $slice)
+                                <span data-slice class="absolute left-1/2 top-1/2 w-[6.2rem] truncate text-left text-[11px] font-semibold text-slate-800" style="transform: rotate({{ ($i + 0.5) * $seg - 90 }}deg) translateX(1.6rem); transform-origin: 0 50%; margin-top: -0.5em">{{ $slice }}</span>
+                            @endforeach
+                            <span class="absolute left-1/2 top-1/2 size-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow ring-4" style="--tw-ring-color: var(--tenant)" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                    <p class="sr-only">{{ __('Prizes on the wheel: :prizes', ['prizes' => implode(', ', $game['slices'])]) }}</p>
+                @else
+                    <div class="relative mx-auto mt-5 h-36 w-full max-w-xs overflow-hidden rounded-2xl ring-1 ring-slate-200" style="background: color-mix(in srgb, var(--tenant) 12%, #fff)">
+                        <div data-scratch-prize class="absolute inset-0 grid place-items-center p-4 text-lg font-bold text-slate-900"></div>
+                        <canvas data-scratch class="absolute inset-0 size-full touch-none" data-label="{{ __('Scratch here') }}" aria-hidden="true"></canvas>
+                    </div>
+                @endif
+                <form method="POST" action="{{ route('public.card.play', $card->public_token) }}" data-play-form>
+                    @csrf
+                    <button class="btn mt-5 w-full text-white" style="background: var(--tenant)">{{ $game['style'] === 'wheel' ? __('Spin') : __('Scratch') }}</button>
+                </form>
+                <div data-play-result class="mt-4 rounded-2xl bg-slate-50 p-4" role="status" aria-live="polite" hidden>
+                    <p data-result-title class="font-semibold text-slate-900"></p>
+                    <p data-result-code class="mt-2 font-mono text-2xl font-bold tracking-widest text-slate-900" hidden></p>
+                    <p data-result-text class="mt-1 text-sm text-slate-600"></p>
+                </div>
+            @endif
+            @if ($game['won'])
+                <div class="{{ $game['pending'] ? 'mt-6 border-t border-slate-100 pt-5' : '' }} text-left">
+                    <h2 class="font-semibold text-slate-900">{{ __('Your prizes') }}</h2>
+                    <ul class="mt-3 space-y-2">
+                        @foreach ($game['won'] as $prize)
+                            <li class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2.5 text-sm">
+                                <span><span class="font-medium text-slate-900">{{ $prize['label'] }}</span>
+                                    <span class="block text-xs text-slate-500">{{ __('Show the code at checkout before :date.', ['date' => $prize['until']->timezone($tenant->timezone)->format('d/m/Y')]) }}</span></span>
+                                <span class="shrink-0 whitespace-nowrap font-mono font-bold tracking-wider text-slate-900">{{ $prize['code'] }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+        </section>
+    @endif
+
     @if ($rewards->isNotEmpty())
-        <section class="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+        <section class="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200" data-card-live="rewards">
             <h2 class="font-semibold text-slate-900">{{ __('Rewards') }}</h2>
             <ul class="mt-3 space-y-3">
                 @foreach ($rewards as $reward)
@@ -60,7 +115,7 @@
         </section>
     @endif
 
-    <section class="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+    <section class="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200" data-card-live="transactions">
         <h2 class="font-semibold text-slate-900">{{ __('Latest transactions') }}</h2>
         @forelse ($transactions as $tx)
             <div class="flex items-center justify-between border-b border-slate-100 py-2.5 text-sm last:border-0">

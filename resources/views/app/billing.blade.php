@@ -46,7 +46,7 @@
             </div>
             <h3 class="mt-6 text-sm font-semibold text-slate-900">{{ __('Included features') }}</h3>
             <div class="mt-2 flex flex-wrap gap-2">
-                @foreach (\App\Models\SubscriptionPlan::FEATURES as $key => $label)
+                @foreach (\App\Models\SubscriptionPlan::features() as $key => $label)
                     <x-ui.badge :color="in_array($key, $plan->features) ? 'green' : 'slate'">{{ in_array($key, $plan->features) ? '✓' : '✕' }} {{ __($label) }}</x-ui.badge>
                 @endforeach
             </div>
@@ -107,7 +107,7 @@
                                     <li>{{ __('Sub-accounts included: :count', ['count' => $p->limit('subaccounts')]) }}</li>
                                     @if ($p->limit('extra_subaccount_price'))<li>{{ __('Additional sub-account: :price per month', ['price' => money($p->limit('extra_subaccount_price'), $p->currency)]) }}</li>@endif
                                 @endif
-                                @foreach ($p->features as $f)<li>✓ {{ __(\App\Models\SubscriptionPlan::FEATURES[$f] ?? $f) }}</li>@endforeach
+                                @foreach ($p->features as $f)<li>✓ {{ __(\App\Models\SubscriptionPlan::features()[$f] ?? $f) }}</li>@endforeach
                             </ul>
                         </label>
                         @if ($blocked[$p->id])

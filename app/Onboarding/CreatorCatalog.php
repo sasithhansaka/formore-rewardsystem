@@ -437,7 +437,7 @@ class CreatorCatalog
         $limits = collect(SubscriptionPlan::LIMITS)->map(fn ($label, $key) => $plan->limit($key) === null
             ? __($label).': '.__('no limit')
             : __($label).': '.number_format($plan->limit($key)))->values();
-        $features = collect($plan->features ?? [])->map(fn ($f) => isset(SubscriptionPlan::FEATURES[$f]) ? __(SubscriptionPlan::FEATURES[$f]) : null)->filter()->values();
+        $features = collect($plan->features ?? [])->map(fn ($f) => isset(SubscriptionPlan::features()[$f]) ? __(SubscriptionPlan::features()[$f]) : null)->filter()->values();
 
         return $limits->merge($features)->all();
     }

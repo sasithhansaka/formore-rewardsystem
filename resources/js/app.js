@@ -20,6 +20,7 @@ import './staff-form';
 import './settings-form';
 import './translator';
 import './update-progress';
+import './prize-game';
 
 // Confirmación para acciones sensibles: <form data-confirm="¿Seguro?">. En el panel se usa la ventana #confirm-dialog;
 // al aceptar, el formulario se vuelve a enviar marcado como confirmado. Fuera del panel, el cuadro del navegador.

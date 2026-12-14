@@ -7,7 +7,7 @@
                     <a data-offcanvas="wide" href="{{ route('app.campaigns.edit', $campaign) }}" class="btn-secondary">{{ __('Edit') }}</a>
                     <form method="POST" action="{{ route('app.campaigns.cancel', $campaign) }}" data-confirm="{{ __('Cancel this campaign?') }}">@csrf<button class="btn-ghost">{{ __('Cancel') }}</button></form>
                     @if ($campaign->status === 'draft')
-                        <form method="POST" action="{{ route('app.campaigns.launch', $campaign) }}" data-confirm="{{ $campaign->scheduled_at ? __('The send will be scheduled.') : __('It will be sent now to :count customer(s) (minus the control group).', ['count' => number_format($audienceCount)]) }} {{ __('Continue?') }}">
+                        <form method="POST" action="{{ route('app.campaigns.launch', $campaign) }}" data-confirm="{{ $campaign->scheduled_at ? __('The send will be scheduled.') : __('It will be sent now to :count customer(s) (minus the control group).', ['count' => number_format($audienceCount)]) }}{{ $campaign->gift_amount ? ' '.__('Each one also gets the gift on their card.') : '' }} {{ __('Continue?') }}">
                             @csrf<button class="btn-primary" @disabled(! $audienceCount)>{{ $campaign->scheduled_at ? __('Schedule') : __('Send now') }}</button>
                         </form>
                     @endif
@@ -52,6 +52,9 @@
             <p><span class="text-slate-500">{{ __('Tags:') }}</span> {{ implode(', ', $aud['tags'] ?? []) ?: '—' }}</p>
             <p><span class="text-slate-500">{{ __('Program:') }}</span> {{ $programs[$aud['loyalty_program_id'] ?? 0] ?? __('Any') }}</p>
             <p><span class="text-slate-500">{{ __('Branch:') }}</span> {{ $branches[$aud['branch_id'] ?? 0] ?? __('All branches') }}</p>
+            @if ($campaign->gift_amount)
+                <p><span class="text-slate-500">{{ __('Gift:') }}</span> +{{ number_format($campaign->gift_amount) }} {{ __('on each card') }}@if ($performance) · {{ trans_choice('{0} not given yet|{1} given to :count customer|[2,*] given to :count customers', $gifted, ['count' => number_format($gifted)]) }}@endif</p>
+            @endif
             <p><span class="text-slate-500">{{ __('Control group:') }}</span> {{ $campaign->holdout_percent }} %</p>
             @if ($campaign->scheduled_at)<p><span class="text-slate-500">{{ __('Scheduled:') }}</span> {{ $campaign->scheduled_at->timezone($tz)->format('d/m/Y H:i') }}</p>@endif
         </div>

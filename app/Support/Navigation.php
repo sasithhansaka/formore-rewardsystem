@@ -20,7 +20,7 @@ class Navigation
             ],
         ] : [];
 
-        return self::translate(self::filter($user, $agency + [
+        return self::translate(self::filter($user, self::withModules('merchant', $agency + [
             'General' => [
                 ['Dashboard', 'app.dashboard', 'home', 'dashboard.view', 'app.dashboard'],
                 ['Cashier scanner', 'staff.scan', 'qr', 'cards.operate', 'staff.*'],
@@ -38,6 +38,7 @@ class Navigation
             'Marketing' => [
                 ['Campaigns', 'app.campaigns.index', 'megaphone', 'campaigns.view', 'app.campaigns.*'],
                 ['Automations', 'app.automations.index', 'bolt', 'campaigns.manage', 'app.automations.*'],
+                ['Prize games', 'app.games.index', 'gift', 'campaigns.view', 'app.games.*'],
             ],
             'Business setup' => [
                 ['Branches', 'app.branches.index', 'building', 'branches.manage', 'app.branches.*'],
@@ -47,13 +48,13 @@ class Navigation
                 ['Plan & billing', 'app.billing', 'credit', 'billing.manage', 'app.billing'],
                 ['Audit log', 'app.audit', 'shield', 'audit.view', 'app.audit'],
             ],
-        ]));
+        ])));
     }
 
     public static function admin(): array
     {
         // Route::has: los módulos opcionales (Actualizaciones) pueden no estar instalados en esta edición.
-        return self::translate(array_map(fn (array $items) => array_values(array_filter($items, fn ($item) => \Illuminate\Support\Facades\Route::has($item[1]))), [
+        return self::translate(array_map(fn (array $items) => array_values(array_filter($items, fn ($item) => \Illuminate\Support\Facades\Route::has($item[1]))), self::withModules('admin', [
             'Platform' => [
                 ['Overview', 'admin.dashboard', 'chart', null, 'admin.dashboard'],
                 ['Businesses', 'admin.tenants.index', 'building', null, 'admin.tenants.*'],
@@ -74,10 +75,11 @@ class Navigation
                 ['Queues & jobs', 'admin.jobs', 'server', null, 'admin.jobs*'],
                 ['Terminal', 'admin.terminal', 'code', null, 'admin.terminal*'],
                 ['Updates', 'admin.updates', 'download', null, 'admin.updates*'],
+                ['Modules', 'admin.modules', 'puzzle', null, 'admin.modules*'],
                 ['Audit log', 'admin.audit', 'shield', null, 'admin.audit'],
                 ['Settings', 'admin.settings.edit', 'cog', null, 'admin.settings.*'],
             ],
-        ]));
+        ])));
     }
 
     /**
@@ -98,8 +100,20 @@ class Navigation
             ['Plan & billing', 'app.billing', 'credit', 'billing.manage'], ['Developers', 'app.developers.index', 'code', 'api.manage'],
         ];
 
+        $items = [...$items, ...array_merge(...array_values(app(\App\Modules\ModuleManager::class)->menu($admin ? 'admin' : 'merchant')))]; // módulos encendidos
+
         return array_values(array_map(fn ($i) => [__($i[0]), $i[1], $i[2]], array_filter($items,
             fn ($i) => \Illuminate\Support\Facades\Route::has($i[1]) && ($i[3] === null || $user->can($i[3])))));
+    }
+
+    /** Páginas de los módulos encendidos (Superadmin › Módulos), en la sección que pide su module.json. */
+    private static function withModules(string $panel, array $sections): array
+    {
+        foreach (app(\App\Modules\ModuleManager::class)->menu($panel) as $section => $items) {
+            $sections[$section] = [...($sections[$section] ?? []), ...$items];
+        }
+
+        return $sections;
     }
 
     private static function filter(User $user, array $sections): array

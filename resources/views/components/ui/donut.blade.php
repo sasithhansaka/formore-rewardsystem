@@ -23,7 +23,9 @@
             <div><p class="text-2xl font-bold text-slate-900">{{ $center ?? number_format($total) }}</p>@if ($caption)<p class="text-[11px] text-slate-500">{{ $caption }}</p>@endif</div>
         </div>
     </div>
-    <ul class="min-w-0 flex-1 space-y-2 text-sm">
+    {{-- Sin espacio para la leyenda, baja bajo la dona en vez de cortar los nombres. 14rem: punto, cifra y % ocupan ~100px;
+         con menos, el nombre se cortaba antes de bajar. --}}
+    <ul class="min-w-56 flex-1 space-y-2 text-sm">
         @foreach ($segments as $s)
             <li class="flex items-center gap-2">
                 <span class="size-2.5 shrink-0 rounded-full" style="background: {{ $s['color'] }}"></span>

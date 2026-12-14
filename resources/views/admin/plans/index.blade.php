@@ -13,7 +13,7 @@
                 <p class="text-xs text-slate-500">{{ __(':days trial days · :count businesses', ['days' => $plan->trial_days, 'count' => $plan->subscriptions_count]) }}</p>
                 <ul class="mt-3 space-y-1 text-sm text-slate-600">
                     @foreach (\App\Models\SubscriptionPlan::LIMITS as $k => $l)<li>{{ __($l) }}: {{ $plan->limit($k) ?? '∞' }}</li>@endforeach
-                    @foreach ($plan->features as $f)<li>✓ {{ __(\App\Models\SubscriptionPlan::FEATURES[$f] ?? $f) }}</li>@endforeach
+                    @foreach ($plan->features as $f)<li>✓ {{ __(\App\Models\SubscriptionPlan::features()[$f] ?? $f) }}</li>@endforeach
                 </ul>
                 <div class="mt-4 flex items-center gap-2">
                     <a data-offcanvas href="{{ route('admin.plans.edit', $plan) }}" class="btn-secondary flex-1">{{ __('Edit') }}</a>

@@ -19,7 +19,7 @@ class Customer extends Model
     ];
 
     /** Origen del registro (customers.source); source_detail lleva la etiqueta ?src=, la caja o la clave API. */
-    public const SOURCES = ['public_form' => 'Public form', 'staff' => 'Added by the team', 'api' => 'API'];
+    public const SOURCES = ['public_form' => 'Public form', 'staff' => 'Added by the team', 'api' => 'API', 'import' => 'Imported from a file'];
 
     protected $attributes = ['marketing_email' => false, 'marketing_whatsapp' => false, 'locale' => 'es', 'source' => 'public_form'];
 

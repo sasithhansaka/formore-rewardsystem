@@ -88,6 +88,7 @@
                     ['Apple / Google Wallet', 'Certificates and pass syncs', 'admin.wallet', 'wallet'],
                     ['Install an update', 'Upload update_X.Y.Z.zip', 'admin.updates', 'download'],
                     ['Branding & SEO', 'Logo, colors and search engines', 'admin.branding.edit', 'share'],
+                    ...array_map(fn ($i) => [$i[0], 'Module', $i[1], $i[2]], array_merge(...array_values(app(\App\Modules\ModuleManager::class)->menu('admin')))),
                 ] as [$label, $hint, $route, $icon])
                     @continue(! Route::has($route))
                     <a href="{{ route($route) }}" class="flex items-center gap-3 rounded-xl border border-slate-200 px-3 py-2.5 transition hover:border-brand-300 hover:bg-brand-50/40">

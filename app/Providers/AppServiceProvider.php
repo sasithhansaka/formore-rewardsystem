@@ -35,9 +35,9 @@ class AppServiceProvider extends ServiceProvider
             \Illuminate\Http\Middleware\TrustProxies::withHeaders(\Illuminate\Http\Request::HEADER_X_FORWARDED_FOR | \Illuminate\Http\Request::HEADER_X_FORWARDED_PROTO | \Illuminate\Http\Request::HEADER_X_FORWARDED_PORT);
         }
 
-        foreach (array_keys(config('roles.abilities')) as $ability) {
-            Gate::define($ability, fn (User $user) => $user->hasAbility($ability));
-        }
+        // Cada permiso de config/roles.php (los de Fidelia y los que suman los módulos encendidos) decide por sí mismo;
+        // lo que no está en el catálogo sigue a sus políticas.
+        Gate::before(fn (User $user, string $ability) => array_key_exists($ability, config('roles.abilities')) ? $user->hasAbility($ability) : null);
 
         Event::subscribe(DomainEventSubscriber::class);
         // El autologin del superadmin no cuenta como acceso del usuario.
