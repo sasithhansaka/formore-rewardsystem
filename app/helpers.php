@@ -75,6 +75,16 @@ if (! function_exists('platform_version')) {
     }
 }
 
+if (! function_exists('upload_limit_mb')) {
+    /** Lo que PHP deja subir (upload_max_filesize y post_max_size), en MB: Actualizaciones y Módulos. */
+    function upload_limit_mb(): int
+    {
+        $bytes = fn (string $v) => (int) $v * (['k' => 1024, 'm' => 1048576, 'g' => 1073741824][strtolower(substr(trim($v), -1))] ?? 1);
+
+        return max(1, intdiv(min($bytes((string) ini_get('upload_max_filesize')), $bytes((string) ini_get('post_max_size'))), 1048576));
+    }
+}
+
 if (! function_exists('available_locales')) {
     /** Idiomas de la interfaz. Los textos del código están en inglés; lang/es.json los traduce al español. */
     function available_locales(): array

@@ -17,7 +17,7 @@
         <x-ui.input name="extra_subaccount_price" type="number" step="0.01" min="0" :label="__('Price per extra sub-account')" :value="isset($plan->limits['extra_subaccount_price']) ? $plan->limits['extra_subaccount_price'] / 100 : null" :help="__('Monthly, in the plan currency.')" />
         <fieldset class="sm:col-span-3"><legend class="field-label">{{ __('Features') }}</legend>
             <div class="grid gap-2 sm:grid-cols-3">
-                @foreach (\App\Models\SubscriptionPlan::FEATURES as $key => $label)<x-ui.checkbox name="features[]" :value="$key" :label="__($label)" :checked="in_array($key, $plan->features ?? [])" />@endforeach
+                @foreach (\App\Models\SubscriptionPlan::features() as $key => $label)<x-ui.checkbox name="features[]" :value="$key" :label="__($label)" :checked="in_array($key, $plan->features ?? [])" />@endforeach
             </div>
         </fieldset>
         <x-ui.checkbox name="is_active" :label="__('Available for new subscriptions')" :checked="$plan->exists ? $plan->is_active : true" class="sm:col-span-3" />

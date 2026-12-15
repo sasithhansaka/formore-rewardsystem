@@ -1,0 +1,7 @@
+<x-layouts.app :title="__('{{Name}}')">
+    <x-ui.page-header :title="__('{{Name}}')" :description="__('This page comes from the {{Name}} module.')" />
+
+    <section class="card p-5 text-sm text-slate-600">
+        <p>{{ __('Build your feature in Modules/{{Name}}: routes/web.php, resources/views and app/.') }}</p>
+    </section>
+</x-layouts.app>

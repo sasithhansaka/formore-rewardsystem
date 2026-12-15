@@ -12,6 +12,7 @@ class SubscriptionPlan extends Model
         'campaigns' => 'Campaigns',
         'automations' => 'Automations',
         'referrals' => 'Referral program',
+        'games' => 'Prize game',
         'whatsapp' => 'WhatsApp',
         'api' => 'API & webhooks',
         'export' => 'CSV/Excel export',
@@ -32,6 +33,12 @@ class SubscriptionPlan extends Model
         'subaccounts' => 'Sub-account seats',
         'extra_subaccount_price' => 'Price per extra sub-account (cents)',
     ];
+
+    /** Funciones que un plan puede incluir: las de Fidelia y las de los módulos encendidos (module.json "features"). */
+    public static function features(): array
+    {
+        return self::FEATURES + app(\App\Modules\ModuleManager::class)->features();
+    }
 
     protected $attributes = ['is_active' => true];
 

@@ -179,6 +179,7 @@
                     ['Open scanner', 'staff.scan', 'qr', 'cards.operate'], ['New program', 'app.programs.create', 'plus', 'programs.manage'],
                     ['New campaign', 'app.campaigns.create', 'megaphone', 'campaigns.manage'], ['New coupon', 'app.coupons.create', 'ticket', 'coupons.manage'],
                     ['Invite a team member', 'app.staff.create', 'user-group', 'staff.manage'],
+                    ...array_merge(...array_values(app(\App\Modules\ModuleManager::class)->menu('merchant'))),
                 ] as [$label, $route, $icon, $ability])
                     @continue(! Route::has($route) || ! auth()->user()->can($ability))
                     <a href="{{ route($route) }}" class="flex items-center gap-3 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-800 transition hover:border-brand-300 hover:bg-brand-50/40">

@@ -190,6 +190,18 @@ Route::prefix('staff/v1')->name('api.staff.')->group(function () {
             Route::get('audit', 'audit')->middleware('staff.can:audit.view')->name('audit');
         });
 
+        // Juegos de premios: los mismos permisos que en el panel.
+        Route::controller(App\Http\Controllers\Api\Staff\PrizeGameController::class)->prefix('games')->name('games.')
+            ->middleware(['subscribed', 'staff.can:campaigns.view'])->whereNumber('id')->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::get('{id}', 'show')->name('show');
+                Route::middleware('staff.can:campaigns.manage')->group(function () {
+                    Route::post('/', 'store')->name('store');
+                    Route::put('{id}', 'update')->name('update');
+                    Route::delete('{id}', 'destroy')->name('destroy');
+                });
+            });
+
         // Reseñas de Google: mismo permiso que Configuración en el panel.
         Route::controller(App\Http\Controllers\Api\Staff\ReviewSettingsController::class)->prefix('settings/reviews')->name('reviews.')
             ->middleware('staff.can:settings.manage')->group(function () {

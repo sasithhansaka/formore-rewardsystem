@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
                 'features' => ['export']],
             ['code' => 'pro', 'name' => 'Pro', 'price' => 2990, 'sort' => 2,
                 'limits' => ['programs' => 3, 'branches' => 3, 'staff' => 10, 'customers' => null],
-                'features' => ['rfm', 'campaigns', 'automations', 'referrals', 'whatsapp', 'export']],
+                'features' => ['rfm', 'campaigns', 'automations', 'referrals', 'games', 'whatsapp', 'export']],
             ['code' => 'empresarial', 'name' => __('Enterprise'), 'price' => 6990, 'sort' => 3,
                 'limits' => ['programs' => 10, 'branches' => 10, 'staff' => 50, 'customers' => null],
                 'features' => array_keys(SubscriptionPlan::FEATURES)],

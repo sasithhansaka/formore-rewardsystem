@@ -17,13 +17,13 @@ class UpdateController extends Controller
         return view('admin.updates', [
             'version' => platform_version(config('app.update_root') ?: base_path()),
             'history' => array_slice((array) platform_setting('update_history', []), 0, 10),
-            'maxUpload' => $this->maxUploadMb(),
+            'maxUpload' => upload_limit_mb(),
         ]);
     }
 
     public function upload(Request $request)
     {
-        $request->validate(['package' => ['required', 'file', 'mimes:zip', 'max:'.($this->maxUploadMb() * 1024)]],
+        $request->validate(['package' => ['required', 'file', 'mimes:zip', 'max:'.(upload_limit_mb() * 1024)]],
             ['package.mimes' => __('Upload the update_X.Y.Z.zip file.')], ['package' => __('update package')]);
 
         $lock = Cache::lock('platform-update', 900);
@@ -58,13 +58,5 @@ class UpdateController extends Controller
     private function failed(Request $request, string $message, int $status = 422)
     {
         return $request->expectsJson() ? response()->json(['ok' => false, 'message' => $message], $status) : back()->with('error', $message);
-    }
-
-    /** Lo que PHP deja subir (upload_max_filesize y post_max_size), en MB. */
-    private function maxUploadMb(): int
-    {
-        $bytes = fn (string $v) => (int) $v * (['k' => 1024, 'm' => 1048576, 'g' => 1073741824][strtolower(substr(trim($v), -1))] ?? 1);
-
-        return max(1, intdiv(min($bytes((string) ini_get('upload_max_filesize')), $bytes((string) ini_get('post_max_size'))), 1048576));
     }
 }

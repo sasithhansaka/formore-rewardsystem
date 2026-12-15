@@ -1,6 +1,9 @@
 <x-layouts.app :title="__('Customers')">
     <x-ui.page-header :title="__('Customers')" :description="__(':count customers with the current filters.', ['count' => number_format($customers->total())])">
         <x-slot:actions>
+            @can('customers.manage')
+                <a href="{{ route('app.customers.import') }}" class="btn-secondary"><x-ui.icon name="upload" class="size-4" /> {{ __('Import') }}</a>
+            @endcan
             @can('customers.export')
                 <a data-no-ajax href="{{ route('app.customers.export', request()->query() + ['format' => 'csv']) }}" class="btn-secondary"><x-ui.icon name="download" class="size-4" /> CSV</a>
                 <a data-no-ajax href="{{ route('app.customers.export', request()->query() + ['format' => 'xlsx']) }}" class="btn-secondary"><x-ui.icon name="download" class="size-4" /> Excel</a>

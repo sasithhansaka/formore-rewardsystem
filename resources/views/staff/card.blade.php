@@ -32,6 +32,24 @@
         </div>
     </div>
 
+    {{-- Premios de los juegos sin usar: «Aplicar» abre «Aplicar cupón» con el código ya escrito. --}}
+    @if ($prizes->isNotEmpty())
+        <div class="mt-4 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200" data-unused-prizes>
+            <p class="flex items-center gap-2 text-sm font-semibold text-amber-900"><x-ui.icon name="gift" class="size-4" /> {{ trans_choice('{1} This customer has a prize to use|[2,*] This customer has :count prizes to use', $prizes->count()) }}</p>
+            <ul class="mt-3 grid gap-2">
+                @foreach ($prizes as $prize)
+                    <li class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 text-sm ring-1 ring-amber-100">
+                        <span class="min-w-0">
+                            <span class="font-medium text-slate-900">{{ $prize->prize_label }}</span>
+                            <span class="block text-xs text-slate-500"><span class="font-mono">{{ $prize->coupon->code }}</span> · {{ __('Valid until :date', ['date' => $prize->coupon->ends_at->timezone(tenant()->timezone)->format('d/m/Y')]) }}</span>
+                        </span>
+                        <a href="{{ route('staff.card', ['serial' => $card->serial, 'coupon' => $prize->coupon->code]) }}#coupon" class="btn-secondary text-xs">{{ __('Apply') }}</a>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <div class="mt-4 grid gap-4">
         @if (in_array('purchase', $ops))
             <form method="POST" action="{{ $action('purchase') }}" class="card p-4">
@@ -113,12 +131,12 @@
             </form>
         @endif
 
-        <details class="card p-4">
+        <details id="coupon" class="card p-4" @if (request('coupon') || $errors->hasAny(['code', 'amount'])) open @endif>
             <summary class="cursor-pointer text-sm font-semibold text-slate-900">{{ __('Apply promo coupon') }}</summary>
             <form method="POST" action="{{ $action('coupon_code') }}" class="mt-3 grid gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
                 @csrf <input type="hidden" name="reference" value="{{ $reference }}">
-                <x-ui.input name="code" :label="__('Code')" autocapitalize="characters" />
-                <x-ui.input name="amount" type="number" step="0.01" min="0.01" :label="__('Amount (:currency)', ['currency' => $currency])" />
+                <x-ui.input name="code" :label="__('Code')" :value="request('coupon')" autocapitalize="characters" />
+                <x-ui.input name="amount" type="number" step="0.01" min="0.01" :label="__('Amount (:currency)', ['currency' => $currency])" :help="request('coupon') ? __('Enter the purchase total to apply the prize.') : null" />
                 <button class="btn-secondary">{{ __('Validate and apply') }}</button>
                 @if (in_array('purchase', $ops))
                     <x-ui.checkbox name="record_purchase" :label="__('Also record the purchase')" :checked="true" :help="__('Credits the purchase to the card for the amount after the discount.')" class="sm:col-span-3" />

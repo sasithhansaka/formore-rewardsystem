@@ -104,7 +104,8 @@ Route::name('public.')->group(function () {
     Route::get('/card/{token}/apple', [Public\CardController::class, 'apple'])->middleware('throttle:wallet')->name('card.apple');
     Route::get('/card/{token}/google', [Public\CardController::class, 'google'])->middleware('throttle:wallet')->name('card.google');
     Route::post('/card/{token}/preferences', [Public\CardController::class, 'preferences'])->middleware('throttle:enroll')->name('card.preferences');
-    Route::get('/card/{token}/review', [Public\CardController::class, 'review'])->middleware('throttle:wallet')->name('card.review');
+Route::get('/card/{token}/review', [Public\CardController::class, 'review'])->middleware('throttle:wallet')->name('card.review');
+    Route::post('/card/{token}/play', [Public\CardController::class, 'play'])->middleware('throttle:enroll')->name('card.play');
 
     Route::get('/unsubscribe/{customer}/{channel}', Public\UnsubscribeController::class)->middleware('signed')->name('unsubscribe');
 });
@@ -162,6 +163,8 @@ Route::middleware(['auth', 'tenant', 'subscribed'])->prefix('app')->name('app.')
     Route::middleware('can:customers.view')->group(function () {
         Route::get('customers', [App\CustomerController::class, 'index'])->name('customers.index');
         Route::get('customers/export', [App\CustomerController::class, 'export'])->middleware('can:customers.export')->name('customers.export');
+        Route::get('customers/import', [App\CustomerController::class, 'importForm'])->middleware('can:customers.manage')->name('customers.import');
+        Route::post('customers/import', [App\CustomerController::class, 'import'])->middleware('can:customers.manage')->name('customers.import.store');
         Route::get('customers/{customer}', [App\CustomerController::class, 'show'])->name('customers.show');
         Route::get('cards/{card:serial}/qr.svg', [App\CustomerController::class, 'cardQr'])->name('cards.qr');
         Route::put('customers/{customer}', [App\CustomerController::class, 'update'])->middleware('can:customers.manage')->name('customers.update');
@@ -191,8 +194,14 @@ Route::middleware(['auth', 'tenant', 'subscribed'])->prefix('app')->name('app.')
         Route::post('campaigns/{campaign}/cancel', [App\CampaignController::class, 'cancel'])->name('campaigns.cancel');
         Route::resource('automations', App\AutomationController::class)->except(['show']);
         Route::post('automations/{automation}/toggle', [App\AutomationController::class, 'toggle'])->name('automations.toggle');
+        Route::resource('games', App\PrizeGameController::class)->except(['index', 'show']);
     });
     Route::get('campaigns/{campaign}', [App\CampaignController::class, 'show'])->middleware('can:campaigns.view')->name('campaigns.show');
+    Route::middleware('can:campaigns.view')->group(function () {
+        Route::get('games', [App\PrizeGameController::class, 'index'])->name('games.index');
+        Route::get('games/{game}', [App\PrizeGameController::class, 'show'])->name('games.show');
+        Route::get('games/{game}/export', [App\PrizeGameController::class, 'export'])->name('games.export');
+    });
 
     Route::resource('branches', App\BranchController::class)->except(['show', 'destroy'])->middleware('can:branches.manage');
     Route::resource('staff', App\StaffController::class)->except(['show', 'destroy'])->middleware('can:staff.manage')->parameters(['staff' => 'user']);
@@ -287,6 +296,15 @@ Route::middleware(['auth', 'superadmin'])->prefix('admin')->name('admin.')->grou
     Route::middleware('password.confirm')->controller(Admin\UpdateController::class)->group(function () {
         Route::get('updates', 'index')->name('updates');
         Route::post('updates/upload', 'upload')->middleware('throttle:5,1')->name('updates.upload');
+    });
+    // Módulos (Modules/): subir uno es instalar código, así que también piden la contraseña reciente.
+    Route::middleware('password.confirm')->controller(Admin\ModuleController::class)->where(['name' => '[A-Z][A-Za-z0-9]{1,39}'])->group(function () {
+        Route::get('modules', 'index')->name('modules');
+        Route::get('modules/install', 'install')->name('modules.install');
+        Route::post('modules', 'upload')->middleware('throttle:5,1')->name('modules.upload');
+        Route::get('modules/{name}/image', 'image')->name('modules.image');
+        Route::put('modules/{name}/status', 'status')->name('modules.status');
+        Route::delete('modules/{name}', 'destroy')->name('modules.destroy');
     });
     Route::get('locations', [Admin\LocationController::class, 'index'])->name('locations.index');
     Route::post('locations/currencies', [Admin\LocationController::class, 'storeCurrency'])->name('locations.currencies.store');

@@ -16,7 +16,9 @@ class CouponController extends Controller
 {
     public function index()
     {
-        return view('app.coupons.index', ['coupons' => Coupon::with('customer:id,name')->withCount('redemptions')->latest()->paginate(25)]);
+        // Los códigos WIN- de los juegos de premios se ven en el reporte de cada juego, no aquí.
+        return view('app.coupons.index', ['coupons' => Coupon::with('customer:id,name')->withCount('redemptions')
+            ->whereNotIn('id', \App\Models\PrizePlay::whereNotNull('coupon_id')->select('coupon_id'))->latest()->paginate(25)]);
     }
 
     /** ?customer={id} (desde la ficha del cliente) deja el cupón como personal de ese cliente. */

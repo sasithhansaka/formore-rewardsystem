@@ -26,6 +26,8 @@
                     <x-ui.select name="loyalty_program_id" :label="__('Has a card from')" :options="$programs" :value="$aud['loyalty_program_id'] ?? null" :placeholder="__('Any program')" />
                     <x-ui.select name="branch_id" :label="__('Branch')" :options="$branches" :value="$aud['branch_id'] ?? null" :placeholder="__('All branches')" />
                 </div>
+                <x-ui.input name="gift_amount" type="number" min="1" max="100000" :label="__('Gift (optional)')" :value="$campaign->gift_amount"
+                            :help="__('Stamps or points added to each recipient’s card from the program chosen in “Has a card from” (in cashback, cents of credit). The control group doesn’t get it.')" />
                 <p class="rounded-lg bg-slate-50 p-3 text-xs text-slate-600">{{ __('Only sent to customers who consented to the channel (email/WhatsApp) or have the pass installed (Wallet). The weekly per-customer message cap set in Settings is respected.') }}</p>
             </div>
         </div>

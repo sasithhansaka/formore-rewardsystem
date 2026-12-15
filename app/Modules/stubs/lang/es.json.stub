@@ -1,0 +1,4 @@
+{
+    "This page comes from the {{Name}} module.": "Esta página viene del módulo {{Name}}.",
+    "Build your feature in Modules/{{Name}}: routes/web.php, resources/views and app/.": "Arma tu función en Modules/{{Name}}: routes/web.php, resources/views y app/."
+}

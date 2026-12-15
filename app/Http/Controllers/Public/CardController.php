@@ -38,6 +38,7 @@ class CardController extends Controller
             'reviewUrl' => \App\Marketing\ReviewRequests::url($program->tenant)
                 && ($card->customer->review_requested_at || \App\Marketing\ReviewRequests::visits($card->customer) >= \App\Marketing\ReviewRequests::settings($program->tenant)['after_visits'])
                 ? route('public.card.review', $token) : null,
+            'game' => \App\Marketing\PrizeGames::forCard($card, $program->tenant),
         ])->header('Cache-Control', 'no-store')->header('X-Robots-Tag', 'noindex');
     }
 
@@ -52,6 +53,18 @@ class CardController extends Controller
         }
 
         return redirect()->away($url);
+    }
+
+    /** Juego de premios: juega la oportunidad pendiente. El resultado lo decide el servidor; la página lo anima. */
+    public function play(Request $request, string $token, \App\Marketing\PrizeGames $games)
+    {
+        $card = $this->card($token);
+        $tenant = $card->program->tenant;
+        $play = $tenant->hasFeature('games') && $card->isUsable() ? \App\Marketing\PrizeGames::pending($card) : null;
+        abort_unless($play, 404);
+        $result = \App\Marketing\PrizeGames::result($games->play($play), $tenant);
+
+        return $request->expectsJson() ? response()->json($result) : back()->with($result['won'] ? 'success' : 'warning', $result['title'].' '.$result['text']);
     }
 
     /** Descarga el .pkpass firmado. Solo se marca "emitido" si la firma se generó correctamente. */

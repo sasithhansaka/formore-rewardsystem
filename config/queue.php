@@ -18,9 +18,9 @@ return [
     // Hosting compartido sin supervisor: el cron de schedule:run procesa las colas cada minuto (routes/console.php).
     'via_scheduler' => (bool) env('QUEUE_VIA_SCHEDULER', false),
 
-    // Conexión para actualizar pases de Wallet (ProcessWalletSync). "deferred" los actualiza al instante sin worker;
-    // si falla, wallet_sync_jobs programa el reintento (wallet:retry). Vacío = la conexión por defecto.
-    'wallet_connection' => env('QUEUE_WALLET_CONNECTION'),
+    // Conexión para actualizar pases de Wallet (ProcessWalletSync). Por defecto "deferred": al terminar la petición, sin
+    // worker ni cron; si falla, wallet_sync_jobs programa el reintento (wallet:retry). Con worker propio: database o redis.
+    'wallet_connection' => env('QUEUE_WALLET_CONNECTION') ?: 'deferred',
 
     /*
     |--------------------------------------------------------------------------

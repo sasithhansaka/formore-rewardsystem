@@ -16,7 +16,7 @@ onPage('[data-update-form]', (form) => {
         $('fill').style.width = `${percent}%`;
         $('bar').setAttribute('aria-valuenow', String(percent));
     };
-    const finish = (ok, message) => {
+    const finish = (ok, message, redirect) => {
         busy = false;
         progress(100);
         $('fill').classList.replace('bg-brand-600', ok ? 'bg-emerald-500' : 'bg-red-500');
@@ -26,7 +26,7 @@ onPage('[data-update-form]', (form) => {
         $('note').hidden = true;
         $('close').textContent = ok ? $('close').dataset.continue : text('close');
         $('actions').classList.replace('hidden', 'flex');
-        $('close').onclick = () => (ok ? location.reload() : dialog.close());
+        $('close').onclick = () => (ok ? (redirect ? location.assign(redirect) : location.reload()) : dialog.close());
         if (!ok) { // se puede corregir y volver a intentar
             delete form.dataset.submitted;
             form.querySelectorAll('button').forEach((b) => { b.disabled = false; b.classList.remove('opacity-60'); });
@@ -70,7 +70,7 @@ onPage('[data-update-form]', (form) => {
         xhr.onload = () => {
             let data = {};
             try { data = JSON.parse(xhr.responseText); } catch { /* p. ej. una página de error del servidor */ }
-            if (xhr.status === 200 && data.ok) return finish(true, data.message);
+            if (xhr.status === 200 && data.ok) return finish(true, data.message, data.redirect);
             if (xhr.status === 419) return finish(false, text('expired'));
             const error = data.errors ? Object.values(data.errors).flat()[0] : data.message;
             finish(false, xhr.status === 422 || xhr.status === 409 ? error : text('http', { status: xhr.status }));

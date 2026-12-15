@@ -9,6 +9,7 @@
 @source '../../storage/framework/views/*.php';
 @source "../**/*.blade.php";
 @source "../**/*.js";
+@source "../../Modules"; /* módulos que se compilan con Fidelia (los subidos después usan las clases que ya existen) */
 /* La app Flutter vive en el repo pero no aporta clases de Tailwind. */
 @source not "../../Apps_Flutter";
 

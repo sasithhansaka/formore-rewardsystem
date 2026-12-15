@@ -9,6 +9,31 @@
 return [
     'versions' => [
         [
+            'version' => '1.3.2',
+            'date' => '2026-12-04',
+            'sections' => [
+                'New' => [
+                    'Marketing › Prize games: every few visits, customers get a chance to spin a wheel or scratch a card on their card page, with a notice on their Wallet card. Create one game for all year or one per season, with start and end dates; while a seasonal game runs, it takes over. Each game has up to 20 prizes (a percentage or amount off, a free product, or extra stamps or points), with their chances and how many there are. Discounts and products become a one-time code that the customer shows at checkout and the team enters like any coupon. Plans that include campaigns also get the games.',
+                    'Each prize game has a report: chances given, plays, prizes won and used (with their rates), plays per day for the last 30 days, results by prize with how many are left, and every play with its customer, code and status, which you can export to CSV.',
+                    'Cashier scanner and Fidelia Business app: when you scan a card, the prizes the customer won in the games and has not used yet appear with their code and expiry date. Apply opens the coupon with the code already filled in, so the team only enters the purchase amount.',
+                    'Customers › Import: bring your customers from a CSV or Excel file, for example your paper cards or another system. Nobody is duplicated (the phone or email decides), and you can give them a card at the same time with their current balance.',
+                    'Campaign gifts: a campaign can add stamps, points or credit to the card of every recipient, and its report shows how many got it. The control group doesn’t get it, so you can still measure the effect.',
+                    'Prize games keep their history: a game that customers already played can’t be deleted (pause it or give it an end date), and a prize that someone won can’t be removed (set its chance to 0 so it no longer comes out).',
+                    'Superadmin › Modules: add features to Fidelia without changing its code. Available modules lists the modules you can buy, with Preview and Purchase. Install or update a module by uploading its .zip, with a progress bar, and turn it on or off with its switch in Installed modules. Its pages appear in the panel menu and in the Fidelia Business app only while it is on, and Fidelia updates never touch your modules. A module can bring its own permissions, which you give in Team, and its own plan feature, which you tick in Superadmin › Plans. Developers create a module with php artisan module:make, package it with php artisan module:package and follow the guide in Modules/README.md.',
+                    'For module developers: php artisan module:package also leaves out the documentation/ folder, so the guide for your buyers goes apart from the module.',
+                ],
+                'Fixed' => [
+                    'Platform updates never write or delete a SQLite database in database/, and the download no longer includes one.',
+                    'Excel exports of customers and transactions: text is always saved as text, so a name that starts with = can no longer run as a formula when the file is opened.',
+                    'Donut charts: when the legend doesn’t fit beside the chart, it moves below it instead of cutting the names.',
+                    'Cards already in Apple Wallet and Google Wallet did not update after a stamp, a reward or a message when no queue worker was running and the cron did not process the queues, which is the usual case on shared hosting. They now update right after each change, without a worker or cron. If an update fails, the cron retries it.',
+                ],
+                'Update notes' => [
+                    'Includes two database migrations (prize games and campaign gifts). From 1.3.1, upload updates/update_1.3.2.zip in Superadmin › Updates, which runs it for you. If you run your own queue worker and want Wallet updates to go through it, set QUEUE_WALLET_CONNECTION=database (or redis) in the .env.',
+                ],
+            ],
+        ],
+        [
             'version' => '1.3.1',
             'date' => '2026-12-03',
             'sections' => [

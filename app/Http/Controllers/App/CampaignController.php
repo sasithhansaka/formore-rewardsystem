@@ -12,6 +12,7 @@ use App\Models\LoyaltyProgram;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class CampaignController extends Controller
 {
@@ -44,6 +45,7 @@ class CampaignController extends Controller
             'campaign' => $campaign,
             'audienceCount' => $campaign->isEditable() ? $service->audience($campaign->audience ?? [], $campaign->channel)->count() : null,
             'performance' => in_array($campaign->status, ['sending', 'sent'], true) ? $service->performance($campaign) : null,
+            'gifted' => $service->gifted($campaign),
             'programs' => LoyaltyProgram::pluck('name', 'id'),
             'branches' => Branch::pluck('name', 'id'),
         ]);
@@ -98,6 +100,7 @@ class CampaignController extends Controller
             'channel' => ['required', Rule::in(array_keys(Campaign::CHANNELS))],
             'subject' => ['nullable', 'required_if:channel,email', 'string', 'max:120'],
             'message' => ['required', 'string', 'max:1000'],
+            'gift_amount' => ['nullable', 'integer', 'min:1', 'max:100000'],
             'segments' => ['nullable', 'array'], 'segments.*' => [Rule::in(array_keys(config('loyalty.rfm_segments')))],
             'tags' => ['nullable', 'string', 'max:200'],
             'loyalty_program_id' => ['nullable', 'integer'],
@@ -106,8 +109,13 @@ class CampaignController extends Controller
             'attribution_days' => ['required', 'integer', 'min:1', 'max:90'],
             'scheduled_at' => ['nullable', 'date', 'after:now'],
         ], ['subject.required_if' => __('The subject is required for email.')]);
+        // El regalo va a la tarjeta del programa elegido en la audiencia: solo sellos, puntos y cashback aceptan bonos.
+        $program = ($data['gift_amount'] ?? null) ? LoyaltyProgram::find($data['loyalty_program_id'] ?? 0) : null;
+        if (($data['gift_amount'] ?? null) && ! in_array($program?->engine()->key(), ['stamps', 'points', 'cashback'], true)) {
+            throw ValidationException::withMessages(['gift_amount' => __('To give a gift, choose a stamp, points or cashback program in “Has a card from”.')]);
+        }
 
-        return collect($data)->only(['name', 'channel', 'subject', 'message', 'holdout_percent', 'attribution_days'])->all() + [
+        return collect($data)->only(['name', 'channel', 'subject', 'message', 'gift_amount', 'holdout_percent', 'attribution_days'])->all() + [
             'scheduled_at' => isset($data['scheduled_at']) ? Carbon::parse($data['scheduled_at'], tenant()->timezone)->utc() : null,
             'audience' => array_filter([
                 'segments' => $data['segments'] ?? null,

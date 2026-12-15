@@ -317,3 +317,27 @@ Schedule::call(fn () => \Illuminate\Support\Facades\Cache::forever('scheduler:la
 // ponytail: un trabajo cada minuto como mínimo de espera; con tráfico alto usar supervisor (docs/DEPLOYMENT.md).
 Schedule::command('queue:work --queue=wallet,default,messages,webhooks --stop-when-empty --tries=1 --max-time=50')
     ->everyMinute()->withoutOverlapping(2)->when(fn () => config('queue.via_scheduler'));
+
+// Módulos (Modules/, guía en Modules/README.md): crear uno con su estructura y armar su .zip para Superadmin › Módulos.
+Artisan::command('module:make {name : '.__('module name, like Reservations').'}', function (\App\Modules\ModuleManager $modules, string $name) {
+    try {
+        $dir = $modules->make($name);
+    } catch (\App\Modules\ModuleException $e) {
+        $this->error($e->getMessage());
+
+        return 1;
+    }
+    $this->info(__('Module created: :path', ['path' => $dir]));
+    $this->line(__('Turn it on in Superadmin › Modules to see its page in the business panel. When it is ready: php artisan module:package :name', ['name' => $name]));
+})->purpose(__('Creates a module in Modules/ with its structure, ready to edit'));
+
+Artisan::command('module:package {name : '.__('module name, like Reservations').'}', function (\App\Modules\ModuleManager $modules, string $name) {
+    try {
+        $file = $modules->package($name, storage_path('app/modules'));
+    } catch (\App\Modules\ModuleException $e) {
+        $this->error($e->getMessage());
+
+        return 1;
+    }
+    $this->info(__('Module package: :path (upload it in Superadmin › Modules).', ['path' => $file]));
+})->purpose(__('Builds the .zip of a module in Modules/ to install it in another Fidelia'));

@@ -65,6 +65,8 @@ class DomainEventSubscriber
             }
             // Reseñas de Google: después de la visita N, una sola vez por cliente.
             app(\App\Marketing\ReviewRequests::class)->onEarn($tx);
+            // Juego de premios: una oportunidad cada N visitas.
+            app(\App\Marketing\PrizeGames::class)->onEarn($tx);
         }
     }
 

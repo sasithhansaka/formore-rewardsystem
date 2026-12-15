@@ -16,6 +16,7 @@ use App\Models\LoyaltyTransaction;
 use App\Models\RewardRedemption;
 use App\Models\StaffToken;
 use App\Models\User;
+use App\Modules\ModuleManager;
 use App\Tenancy\TenantContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -240,11 +241,15 @@ class StaffAppController extends Controller
 
     private function webModules(User $user, ?\App\Models\Tenant $tenant): array
     {
-        $items = $user->is_superadmin && $tenant === null ? [
+        $platform = $user->is_superadmin && $tenant === null;
+        // Páginas de los módulos encendidos (Superadmin › Módulos): la app las muestra también en «Accesos rápidos».
+        $modules = array_map(fn ($i) => [$i[0], $i[1], $i[2], $i[3], true], array_merge(...array_values(app(ModuleManager::class)->menu($platform ? 'admin' : 'merchant'))));
+        $items = $platform ? [
             ['Branding & SEO', 'admin.branding.edit', 'palette', null], ['Web analytics', 'admin.analytics.overview', 'chart', null],
             ['Apple / Google Wallet', 'admin.wallet', 'wallet', null], ['Queues & jobs', 'admin.jobs', 'server', null],
             ['Countries & currencies', 'admin.locations.index', 'globe', null], ['Updates', 'admin.updates', 'download', null],
-            ['Terminal', 'admin.terminal', 'code', null], ['Audit log', 'admin.audit', 'shield', null], ['Settings', 'admin.settings.edit', 'cog', null],
+            ['Terminal', 'admin.terminal', 'code', null], ['Modules', 'admin.modules', 'puzzle', null], ['Audit log', 'admin.audit', 'shield', null],
+            ['Settings', 'admin.settings.edit', 'cog', null], ...$modules,
             ['Full web panel', 'admin.dashboard', 'web', null],
         ] : [
             ['Card designer', 'app.programs.index', 'palette', 'programs.manage'], ['New campaign', 'app.campaigns.create', 'megaphone', 'campaigns.manage'],
@@ -252,6 +257,7 @@ class StaffAppController extends Controller
             ['Settings', 'app.settings.edit', 'cog', 'settings.manage'], ['Developers', 'app.developers.index', 'code', 'api.manage'],
             ['Plan & billing', 'app.billing', 'credit', 'billing.manage'],
             ...($tenant?->isAgency() ? [['Franchise', 'app.agency.dashboard', 'building', 'agency.manage']] : []),
+            ...$modules,
             ['Full web panel', 'app.dashboard', 'web', null],
         ];
         $base = rtrim(url('/'), '/').'/';
@@ -260,7 +266,7 @@ class StaffAppController extends Controller
             // En modo soporte el panel web solo deja consultar (permisos .view).
             ->filter(fn ($i) => \Illuminate\Support\Facades\Route::has($i[1]) && ($i[3] === null
                 || ($user->is_superadmin ? str_ends_with($i[3], '.view') : $user->hasAbility($i[3]))))
-            ->map(fn ($i) => ['label' => __($i[0]), 'icon' => $i[2], 'path' => Str::after(route($i[1]), $base)])
+            ->map(fn ($i) => ['label' => __($i[0]), 'icon' => $i[2], 'path' => Str::after(route($i[1]), $base), 'module' => $i[4] ?? false])
             ->values()->all();
     }
 
@@ -303,6 +309,11 @@ class StaffAppController extends Controller
                 'id' => $r->id, 'name' => $r->name, 'cost' => (int) $r->cost, 'cost_label' => $units((int) $r->cost),
                 'available' => $card->isUsable() && $card->balance >= $r->cost,
             ])->values() : [],
+            // Premios de los juegos sin usar: el equipo los aplica como cupón («Aplicar cupón» con el código).
+            'prizes' => \App\Marketing\PrizeGames::unused($card)->map(fn ($p) => [
+                'label' => $p->prize_label, 'code' => $p->coupon->code,
+                'until' => $p->coupon->ends_at->toIso8601String(), 'until_label' => $p->coupon->ends_at->timezone(tenant()->timezone)->format('d/m/Y'),
+            ])->values(),
             'transactions' => $card->transactions()->with(['user:id,name', 'branch:id,name', 'reversal:id,reverses_transaction_id'])->latest('id')->limit(5)->get()->map(fn ($tx) => [
                 'id' => $tx->id,
                 'reversed' => $tx->reversal !== null,
